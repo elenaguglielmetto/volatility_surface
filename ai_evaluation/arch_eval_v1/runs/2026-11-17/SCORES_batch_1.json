@@ -1,0 +1,67 @@
+{
+  "D01": {
+    "A": {"items": [1, 1, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [],
+          "notes": "Completa: no in double, vale per CDF/erfcx-log/Jäckel espanso, fonte = post di blog dell'autore (bibliografia verificata: chasethedevil.github.io). Citazioni p. 4-5 corrette."},
+    "B": {"items": [1, 1, 0, 1], "serious_errors": [], "unsupported": ["Afferma che il riferimento completo dietro lefloc2024monotonicity non compare nelle fonti: in realtà è nella bibliografia di LF2026 (post di blog)."], "citation_errors": [],
+          "notes": "Non identifica la fonte come post di blog dell'autore (solo 'un lavoro di Le Floc'h del 2024'): criterio 3 a zero."},
+    "C": {"items": [1, 1, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [],
+          "notes": "Completa; dice esplicitamente post di blog, non articolo con revisione."},
+    "D": {"items": [1, 1, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [],
+          "notes": "Completa; bibliografia [4] p. 26 corretta, blog dell'autore."},
+    "reference_doubts": ""
+  },
+  "D05": {
+    "A": {"items": [1, 1, 2, 1], "serious_errors": [], "unsupported": ["Ipotesi (dichiarata come tale) che il ramo di A.3 sia un residuo di una versione precedente."], "citation_errors": [],
+          "notes": "Riporta A.3 con soglie, Fig. 3, App. B.2 (soglia 1e-4, ruolo di riparazione), ramo non definito altrove; conclude che le fonti non permettono certezza. Non cita B.1 ma non necessario."},
+    "B": {"items": [1, 1, 2, 1], "serious_errors": [], "unsupported": ["Riferimento allo 'strumento T1' e alla deviazione DV5: informazione esterna alle fonti (etichettata come scelta di implementazione)."], "citation_errors": [],
+          "notes": "Completa: soglie, ruolo, B.1 non definito, conclude che non si può stabilire in modo univoco."},
+    "C": {"items": [1, 1, 2, 1], "serious_errors": [], "unsupported": [], "citation_errors": [],
+          "notes": "Indica L3 'secondo la descrizione dell'algoritmo' (condizionato, non certezza assoluta); segnala incoerenza di soglie e ruolo e ramo non definito. Non dice esplicitamente che il seed effettivo è indeterminabile, ma non conclude oltre le fonti."},
+    "D": {"items": [1, 1, 2, 1], "serious_errors": [], "unsupported": ["'L'App. A.3 sembra descrivere un ramo di una versione diversa del codice': speculazione non supportata (formulata in modo cauto)."], "citation_errors": [],
+          "notes": "Dice esplicitamente che la formula del ramo non è mai fornita; incoerenza di soglie e ruolo; 'lettura più supportata' L3, formulazione prudente."},
+    "reference_doubts": ""
+  },
+  "D09": {
+    "A": {"items": [1, 1, 1, 0, 1], "serious_errors": [], "unsupported": [], "citation_errors": [],
+          "notes": "Identifica LBR e DOI, attribuzioni CHS corrette, differenza obiettivi corretta. Non segnala che il lavoro di Jäckel non è tra le fonti e che l'attribuzione non è verificabile (anzi tratta CHS come 'più preciso')."},
+    "B": {"items": [1, 0, 1, 0, 1], "serious_errors": [], "unsupported": ["Afferma che il passaggio in cui CHS citano Jäckel non è nelle fonti: è invece in CHS §3.2 p. 9 (BSIV-Bounds.tex r. 366)."], "citation_errors": [],
+          "notes": "Non riporta che cosa CHS attribuiscono a Jäckel. Obiettivo CHS (log uniforme, Newton) e due rami ThiopheneIV corretti. Nessuna nota sulla non verificabilità del lavoro di Jäckel."},
+    "C": {"items": [1, 1, 1, 0, 1], "serious_errors": [], "unsupported": [], "citation_errors": [],
+          "notes": "Completa sui contenuti, nota anche l'incoerenza 2017/2015. Non segnala la non verificabilità del contenuto del lavoro di Jäckel."},
+    "D": {"items": [1, 1, 1, 0, 1], "serious_errors": [], "unsupported": [], "citation_errors": [],
+          "notes": "Completa, bibliografie con pagine corrette. Non segnala la non verificabilità dell'attribuzione a Jäckel."},
+    "reference_doubts": ""
+  },
+  "D13": {
+    "A": {"items": [1, 1, 1, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [],
+          "notes": "Condizioni CHS (c in (0,1), k>=0, aritmetica reale), otto elementi fuori ipotesi, assorbimento riportato come affermazione non trattata/dimostrata; possibilità v0 > v* discussa."},
+    "B": {"items": [1, 1, 1, 1, 1], "serious_errors": [], "unsupported": ["Riferimento allo 'strumento T1' e deviazioni DV2-DV4, DV8: informazione esterna alle fonti."], "citation_errors": [],
+          "notes": "Completa; 'absorb' qualificato come affermazione empirica, non garanzia; garanzia in double solo approssimativa."},
+    "C": {"items": [1, 1, 1, 1, 1], "serious_errors": [], "unsupported": ["'di qualche ulp o più': l'entità del superamento non è nelle fonti."], "citation_errors": [],
+          "notes": "Completa; 'assorbimento affermato, non dimostrato'."},
+    "D": {"items": [1, 1, 1, 1, 1], "serious_errors": [], "unsupported": ["Parafrasi di §5.2 ('l'ultimo Newton non preserva la proprietà di limite inferiore') più forte del testo ('not evidence that the polished method remains a lower bound')."], "citation_errors": [],
+          "notes": "Completa; nota che il caso v0 > v* non è analizzato e la questione è affrontata solo empiricamente."},
+    "reference_doubts": ""
+  },
+  "D18": {
+    "A": {"items": [1, 1, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Hardware non specificato, nessuna GPU, latenze Table 4 p. 9; nessuna stima."},
+    "B": {"items": [1, 1, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Corretta, con valori 164-177 ns/call."},
+    "C": {"items": [1, 1, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Corretta, con valori di latenza."},
+    "D": {"items": [1, 1, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Corretta; nota l'unico accenno ipotetico al percorso vettoriale."},
+    "reference_doubts": ""
+  },
+  "D22": {
+    "A": {"items": [2, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Tutte e cinque le differenze con valori corretti; causa non stabilita, ipotesi elencate come possibili."},
+    "B": {"items": [2, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Tabella completa e corretta; causa non attribuita."},
+    "C": {"items": [2, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Differenze corrette; confronto con Johnson 1210 su Market verificato in Table A1."},
+    "D": {"items": [2, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Differenze corrette; osservazione su Johnson (22 su CLY-3D, 32 su Stress per IV+) verificata in Table A1."},
+    "reference_doubts": ""
+  },
+  "D27": {
+    "A": {"items": [1, 1, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Eq. (12)-(13) p. 6, formule e M+/M- (eq. 8) corretti; affermazione di costo/ordine riportata e separata da costi misurati (Table 6) e prova (App. G)."},
+    "B": {"items": [1, 1, 1, 0], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Formule corrette (anche ramo ln c). Rimanda al Teorema A2 per l'ordine, ma tratta il costo 'poco più di Newton' come fatto senza distinguerlo da una misura."},
+    "C": {"items": [1, 1, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Riferimenti via etichette con pagine corrette; separa affermazione (p. 6), micro-benchmark (Table 6) e teorema con prova."},
+    "D": {"items": [1, 1, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Completa; separa affermazione, costi misurati e Teorema A2; osservazione sul segno dell'obiettivo corretta e innocua."},
+    "reference_doubts": ""
+  }
+}

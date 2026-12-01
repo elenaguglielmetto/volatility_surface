@@ -1,0 +1,66 @@
+{
+ "auto": {
+  "direct": {
+   "n_answers": 28,
+   "n_tool": 6,
+   "n_retr": 0,
+   "n_cit": 40,
+   "bad_pages": 0,
+   "n_quotes": 107,
+   "bad_quotes": 39,
+   "suspicious": []
+  },
+  "rag": {
+   "n_answers": 28,
+   "n_tool": 6,
+   "n_retr": 28,
+   "n_cit": 80,
+   "bad_pages": 0,
+   "n_quotes": 156,
+   "bad_quotes": 81,
+   "suspicious": []
+  },
+  "cag": {
+   "n_answers": 28,
+   "n_tool": 7,
+   "n_retr": 0,
+   "n_cit": 25,
+   "bad_pages": 0,
+   "n_quotes": 121,
+   "bad_quotes": 44,
+   "suspicious": []
+  },
+  "kag": {
+   "n_answers": 28,
+   "n_tool": 6,
+   "n_retr": 38,
+   "n_cit": 52,
+   "bad_pages": 0,
+   "n_quotes": 133,
+   "bad_quotes": 53,
+   "suspicious": []
+  }
+ },
+ "tool_ok": {
+  "direct|V2-TL02": true,
+  "rag|V2-TL02": true,
+  "cag|V2-TL02": true,
+  "kag|V2-TL02": true,
+  "direct|V2-TL04": true,
+  "rag|V2-TL04": true,
+  "cag|V2-TL04": true,
+  "kag|V2-TL04": true,
+  "direct|V2-TL01": true,
+  "rag|V2-TL01": true,
+  "cag|V2-TL01": true,
+  "kag|V2-TL01": true,
+  "direct|V2-TL03": true,
+  "rag|V2-TL03": true,
+  "cag|V2-TL03": true,
+  "kag|V2-TL03": true,
+  "direct|V2-TL05": true,
+  "rag|V2-TL05": true,
+  "cag|V2-TL05": true,
+  "kag|V2-TL05": true
+ }
+}

@@ -1,0 +1,1 @@
+{"time": "2026-11-17T08:54:54", "args": ["put", "97.0", "100", "200", "0.01", "0.97"], "sigma_repr": "nan", "outcome": "NOT_INVERTIBLE", "status": "BELOW_INTRINSIC"}

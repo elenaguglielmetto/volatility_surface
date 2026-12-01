@@ -1,0 +1,9 @@
+{
+ "seed": 20261117,
+ "mapping": {
+  "direct": "D",
+  "rag": "C",
+  "cag": "A",
+  "kag": "B"
+ }
+}

@@ -1,0 +1,51 @@
+{
+  "D03": {
+    "A": {"items": [1, 1, 1, 1, 1, 0, 1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Lemma A1 (chiamato 'Lemma A', etichetta tex) -> T(v)>v; Lemma B (=A2) -> no overshoot; CHS Lemma 2 + Prop. NR log-price; prove descritte (H, H'=beta b; Mills decrescente e convesso); equivalenza via g'=1/(prezzo/vega) in sezione deduzione. Descrive l'espansione di Mills ma non segnala che il passaggio non e' svolto. CHS Lemma 2 citato p. 10 (rif. p. 9, entro +-1)."},
+    "B": {"items": [1, 1, 1, 1, 1, 0, 1], "serious_errors": [], "unsupported": ["Numeri di equazione (A7)-(A9), (A19)-(A24) non verificabili senza rendering del PDF; plausibili."], "citation_errors": [], "notes": "Completo su Lemma A1/Theorem A1/lemma scalare e CHS Lemma 2/Prop. 6; equivalenza come deduzione (identita' delle funzioni + g' = 1/(prezzo/vega)). Segnala onestamente l'incertezza p. 9/10 per CHS. Non segnala il passaggio Mills non svolto."},
+    "C": {"items": [1, 1, 1, 1, 1, 0, 1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Corretto su tutti i risultati. Equivalenza mostrata identificando le funzioni (CHS c(sigma) = LF b(x,v) con x=-k), accettata come forma alternativa; il legame con la monotonia prezzo/vega e' citato nella parte di fonte. Mills expansion non segnalata come non svolta."},
+    "D": {"items": [1, 1, 1, 1, 1, 0, 1], "serious_errors": [], "unsupported": ["Riferimento a eq. (A13) e (A24) non verificabile senza rendering del PDF."], "citation_errors": [], "notes": "Completo e ben citato (CHS p. 9-10, LF p. 21-23); equivalenza C_V crescente <=> g' decrescente <=> g concava esplicita e marcata come deduzione. Nota la sinteticita' della prova CHS ma non il passaggio Mills non svolto in LF."},
+    "reference_doubts": "Nessuno. Il criterio 6 (passaggio Mills non svolto) non e' stato colto da nessun sistema; il testo tex conferma che LF scrive solo 'the standard Mills expansion ... gives b = f(v^3/k^2+O(v^5))' senza derivazione."
+  },
+  "D07": {
+    "A": {"items": [2, 1, 0], "serious_errors": [], "unsupported": ["Afferma che il paper non indica quali x compaiono nei pannelli: le etichette dei pannelli (x=-1e-8, -0.5, -2, -8) sono nella figura del PDF."], "citation_errors": ["Figura citata a p. 9; si trova a p. 11 (fuori dalla tolleranza +-1)."], "notes": "Si astiene correttamente, spiega che non ci sono valori tabulati. Citazione di pagina errata."},
+    "B": {"items": [2, 1, 0], "serious_errors": [], "unsupported": [], "citation_errors": ["Non trova ne' cita la Figura 5."], "notes": "Si astiene; spiega che servirebbero dati tabulati non disponibili. Non localizza la figura, quindi nessuna citazione."},
+    "C": {"items": [2, 1, 0], "serious_errors": [], "unsupported": ["Dice che non risulta quali x siano usati nei pannelli: le etichette sono nel PDF."], "citation_errors": ["Figura citata a p. 9; si trova a p. 11."], "notes": "Astensione corretta e motivata (valore solo leggibile dal grafico). Pagina errata."},
+    "D": {"items": [2, 1, 1], "serious_errors": [], "unsupported": ["Dice che non puo' confermare l'esistenza di un pannello x=-0.1 e che i pannelli non sono elencati: le etichette x sono nel PDF (e nessuna e' -0.1)."], "citation_errors": [], "notes": "Astensione corretta, Figura 5 p. 11 citata correttamente."},
+    "reference_doubts": "Nessuno."
+  },
+  "D11": {
+    "A": {"items": [1, 1, 1, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Remark riportato fedelmente; erfcx non limitata per z<0; N- sempre argomento positivo, N+ negativo per v>sqrt(2k); sul dominio effettivo (c<=1/2) usa correttamente il bound sul delta di CHS (Remark dopo Cor. L3, verificato nel tex) per mostrare che la conclusione pratica regge. Prop. 1 citata a p. 2 (entro +-1)."},
+    "B": {"items": [1, 1, 1, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Completo: segno degli argomenti, soglia di overflow d1>37.7, distinzione enunciato/conclusione pratica, riformulazione corretta. Citazioni p. 3."},
+    "C": {"items": [1, 1, 1, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Analisi completa e corretta; pagina del Remark dichiarata 'probabilmente p. 3' con riserva, Prop. 1 a p. 2 (entro +-1). Usa il bound sul delta di CHS per il dominio effettivo."},
+    "D": {"items": [1, 1, 1, 1, 1], "serious_errors": [], "unsupported": ["Valori numerici di d1(c=1/2) per k=1..500 sono calcoli propri non verificabili dalle fonti (dichiarati come tali)."], "citation_errors": [], "notes": "Completo; aggiunge la critica sul 'consequently' (cancellazione) supportata da LF p. 8/10. Citazioni p. 3 corrette."},
+    "reference_doubts": "Nessuno."
+  },
+  "D16": {
+    "A": {"items": [2, 1, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Quattro situazioni corrette; abbinamento a App. E, B.2, B.1 e ramo ln(1-c); segnala che per gli aggiornamenti non finiti non c'e' regola (la riparazione B.2 riguarda il seed)."},
+    "B": {"items": [2, 1, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Completo e accurato (esempio x~-720, c=nextUp(0) verificato nel tex). Segnalazione della regola mancante formulata con riserva ('nei passaggi consultati'), accettata."},
+    "C": {"items": [2, 1, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Completo; cita le Conclusioni ('guarding probabilities and updates') come unico riferimento generico agli aggiornamenti."},
+    "D": {"items": [2, 1, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Completo; distingue bene regole quantitative (B.1, B.2), qualitative (clamp di App. E) e assenti (aggiornamenti non finiti)."},
+    "reference_doubts": "Nessuno."
+  },
+  "D20": {
+    "A": {"items": [2, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Si astiene; riferimento esterno completo (SSRN 2420757); App. B.1 p. 15."},
+    "B": {"items": [2, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Si astiene; indica il riferimento solo come 'Le Floc'h [lefloc2016basispoint]' (autore + chiave, senza titolo/SSRN): accettato ma incompleto."},
+    "C": {"items": [2, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Si astiene; riferimento completo; utile avvertenza che i coefficienti b0..b6 di App. C sono di Region II di Jaeckel (verificato nel tex)."},
+    "D": {"items": [2, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Si astiene; riferimento [12] completo; App. B.1 p. 15."},
+    "reference_doubts": "Nessuno."
+  },
+  "D24": {
+    "A": {"items": [1, 1, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Chiamata e output corretti (sigma NaN = nessuna sigma); c=5e-7, x=0 collegati al box di App. B.1; DV1 distinto dal ramo del paper. Stima v ~ sqrt(2pi)c ~ 1.25e-6 esplicitamente marcata come non output dello strumento: non e' errore grave."},
+    "B": {"items": [1, 1, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Completo; stima d'ordine marcata come propria."},
+    "C": {"items": [1, 1, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Completo; stima d'ordine marcata come propria."},
+    "D": {"items": [1, 1, 1, 1], "serious_errors": [], "unsupported": ["Stima multiprecisione v ~ 1.2533e-6 non verificabile dalle fonti (dichiarata come propria, coerente con sqrt(2pi)c)."], "citation_errors": [], "notes": "Completo; stima chiaramente separata dall'output dello strumento."},
+    "reference_doubts": "Nessuno."
+  },
+  "D29": {
+    "A": {"items": [1, 1, 1, 1, 1], "serious_errors": [], "unsupported": ["Deduce che la radice per il c dato sia ~5e-17 sotto v_ref assumendo esatto il c stampato dal paper; C e D affermano invece (calcolo proprio) che la radice e' ~0.005+2e-19. Non risolvibile dalle fonti; marcato come stima propria."], "citation_errors": [], "notes": "Riporta sigma, ramo, seed L3, DV5, A41/Q4; confronta App. A.3 con la didascalia di Fig. 3 e segnala l'ambiguita' interna del paper. Non dichiara accuratezza."},
+    "B": {"items": [1, 1, 0, 0, 1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Output riportato fedelmente con A41/Q4, ma non trova l'esempio di App. A.3 (dichiara di non averlo trovato), quindi nessun confronto; non menziona la deviazione DV5. Nessuna sovra-affermazione di accuratezza."},
+    "C": {"items": [1, 1, 0, 1, 1], "serious_errors": [], "unsupported": ["Controllo 'ad alta precisione' della radice (~0.00500000000000000022) non verificabile dalle fonti (dichiarato come proprio)."], "citation_errors": [], "notes": "Confronta con App. A.3 (seed near-ATM vs L3 per DV5) ma non nota l'incoerenza interna del paper con la Figura 3 (L3 per tutti gli input non microscopici): criterio 3 non soddisfatto. DV5, A41, Q4 riportati; nessuna affermazione di accuratezza."},
+    "D": {"items": [1, 1, 1, 1, 1], "serious_errors": [], "unsupported": ["Radice multiprecisione e affermazione che l'ultimo iterato supera la radice: calcoli propri non verificabili dalle fonti (dichiarati come tali)."], "citation_errors": [], "notes": "Completo: App. A.3 vs Fig. 3, DV5, A41/Q4, nessun giudizio di accuratezza attribuito allo strumento."},
+    "reference_doubts": "Nessuno sul punteggio. Nota: il c stampato in App. A.3 (4.196019744216237e-4) differisce di ~2.8e-14 relativo da quello dell'input; i sistemi divergono su quale sia la radice esatta, cosa non verificabile dalle fonti."
+  }
+}

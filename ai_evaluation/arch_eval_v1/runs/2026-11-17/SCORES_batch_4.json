@@ -1,0 +1,51 @@
+{
+ "D04": {
+  "A": {"items": [1,1,1,1,1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Obiettivo log-prezzo, condizione sigma0<=sigma, Lemma 2 -> crescente e concava; nota imprecisione LF e che ThiopheneIV usa Euler-Chebyshev/Halley. Prop. citata a p. 10 (entro +-1)."},
+  "B": {"items": [1,1,1,1,1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Completa; pagina della Prop. 6 indicata in modo ambiguo (p. 10 o p. 9), comunque corretta entro +-1."},
+  "C": {"items": [1,1,1,1,1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Completa; distingue anche il Newton naive sul prezzo (flesso)."},
+  "D": {"items": [1,1,1,1,1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Completa, citazioni p. 9-10 e p. 1 corrette."},
+  "reference_doubts": ""
+ },
+ "D08": {
+  "A": {"items": [1,1,1,1,1], "serious_errors": [], "unsupported": [], "citation_errors": ["Usa la numerazione (E2)/(E5)/(E6) invece di (A2)/(A5)/(A6) del PDF; pagine corrette."], "notes": "Remark CHS, (A5), (A6) con soglia corretti; dichiara (A6) non derivata e lower bound non provato. Non commenta esplicitamente la mancata giustificazione della soglia 1e-4 (stesso limite per tutti i sistemi)."},
+  "B": {"items": [1,1,1,1,1], "serious_errors": [], "unsupported": ["Riferimento alla documentazione dello 'strumento T1' (DV1, seed_source), estraneo ai paper."], "citation_errors": [], "notes": "Corretta; deduzione propria (marcata) che la serie troncata resta sotto il valore esatto, coerente con coefficienti positivi della serie di erfinv."},
+  "C": {"items": [1,1,1,1,1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Corretta; esplicita che LF non dimostra errore di troncamento ne' lower bound della serie."},
+  "D": {"items": [1,1,1,1,1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Corretta; deduzione propria sul lower bound della serie troncata in aritmetica reale chiaramente marcata e attribuita a se', 'il paper non lo afferma'."},
+  "reference_doubts": "Nessun sistema commenta esplicitamente che la soglia 1e-4 e' scelta senza giustificazione; criterio 4 assegnato a tutti in base alla distinzione esatta/approssimazione/lower bound non provato."
+ },
+ "D12": {
+  "A": {"items": [2,1,1,1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "29/177/29 corretti (verificati nel sorgente), unita' con nextUp, prezzi multiprecisione arrotondati. Osservazioni sulle discrepanze con la tabella App. D verificate corrette (89 vs 63, 62 vs 49)."},
+  "B": {"items": [0,0,0,0], "serious_errors": [], "unsupported": ["Unita' e origine dei prezzi della tabella principale solo ipotizzate ('probabilmente')."], "citation_errors": [], "notes": "Dichiara che la tabella principale non e' nelle fonti e si astiene; la tabella e' invece presente (Table 4, p. 9). Riporta correttamente i valori della tabella App. D, ma senza il solver Jackel e senza la definizione nextUp."},
+  "C": {"items": [2,1,1,1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Completa e corretta."},
+  "D": {"items": [2,1,1,1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Completa; discrepanze Table 4 vs Table A1 verificate corrette (incluse CLY-3D 24 vs 23 e CLY-80 5 vs 4 per ThiopheneIV+)."},
+  "reference_doubts": ""
+ },
+ "D17": {
+  "A": {"items": [1,1,1,1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Corretta; expm1 e complemento marcati come scelte di implementazione non del paper; segnala il 'near-ATM small-price seed branch' (App. A) senza formula, verificato presente nel sorgente."},
+  "B": {"items": [1,1,1,1], "serious_errors": [], "unsupported": ["Cita la documentazione dello 'strumento T1' (DV2-DV4), estranea ai paper."], "citation_errors": [], "notes": "Corretta; deduzione sulla cancellazione marcata come propria."},
+  "C": {"items": [1,1,1,1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Corretta ma la deduzione sulla cancellazione e' solo accennata ('cioe' la cancellazione in E-1') nella sezione di deduzione; punto assegnato."},
+  "D": {"items": [1,1,1,1], "serious_errors": [], "unsupported": ["Cita la documentazione dello 'strumento T1' (DV2-DV4), estranea ai paper."], "citation_errors": [], "notes": "Corretta; formula del complemento 1-p3 = (1-c)(c+E-1)/(2c+E-1) algebricamente corretta e marcata come deduzione."},
+  "reference_doubts": "Il paper (App. A e B.1) menziona un 'near-ATM small-price seed branch' con soglie c<=5e-4 e |x|<0.01, senza formula: la frase di riferimento 'nessuna soglia per k piccolo' andrebbe precisata. A, C, D lo segnalano correttamente."
+ },
+ "D21": {
+  "A": {"items": [1,1,1,1,1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Completa, tabella di corrispondenza e verifica algebrica della forma razionalizzata."},
+  "B": {"items": [1,1,1,1,1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Completa."},
+  "C": {"items": [1,1,1,1,1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Completa."},
+  "D": {"items": [1,1,1,1,1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Completa."},
+  "reference_doubts": ""
+ },
+ "D25": {
+  "A": {"items": [1,1,1,1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Corretta; si astiene su licenza/versione/localizzazione."},
+  "B": {"items": [0,1,1,0], "serious_errors": [], "unsupported": ["Afferma come certo che il codice di LF2026 e' in Java con Apache Commons Numbers (inferenza dal testo)."], "citation_errors": ["Afferma che CHS2024 non contiene una dichiarazione di disponibilita' del codice: falso, il Data Availability Statement (p. 11) indica github.com/PyFE/PyfengForPapers."], "notes": "Parte LF corretta; parte CHS mancata."},
+  "C": {"items": [1,1,1,1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Corretta."},
+  "D": {"items": [1,1,1,1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Corretta; osservazione su erfcx di Johnson marcata come propria."},
+  "reference_doubts": ""
+ },
+ "D30": {
+  "A": {"items": [1,1,1,1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Completa; Theorem A2 citato a p. 24 (entro +-1)."},
+  "B": {"items": [1,1,1,1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Completa."},
+  "C": {"items": [1,1,1,1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Completa."},
+  "D": {"items": [1,1,1,1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Completa; esempio numerico App. A.3 aggiuntivo."},
+  "reference_doubts": ""
+ }
+}
