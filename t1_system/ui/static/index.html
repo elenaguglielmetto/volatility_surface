@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T1 – Volatilità implicita</title>
+<style>
+:root {
+  --bg: #f6f7f9; --panel: #ffffff; --text: #1d2330; --muted: #5d6677; --line: #dde1e8;
+  --accent: #2f5bd3; --accent-soft: #e8eefc; --ok: #1d7a46; --ok-soft: #e3f4ea;
+  --warn: #9a5a00; --warn-soft: #fdf1dc; --bad: #b3261e; --bad-soft: #fbe6e4; --code: #f0f2f5;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171c; --panel: #1c2027; --text: #e6e9ef; --muted: #9aa3b2; --line: #2e343e;
+    --accent: #7fa2ff; --accent-soft: #1f2a44; --ok: #6fcf97; --ok-soft: #173326;
+    --warn: #f2b45a; --warn-soft: #3a2c14; --bad: #ff8a80; --bad-soft: #3d1c1a; --code: #232830;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+header { padding: 20px 24px 0; max-width: 1000px; margin: 0 auto; }
+h1 { font-size: 22px; margin: 0 0 4px; }
+.sub { color: var(--muted); margin: 0 0 16px; }
+nav { display: flex; gap: 6px; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+nav button { border: 0; background: none; color: var(--muted); padding: 10px 14px; font-size: 15px;
+  cursor: pointer; border-bottom: 2px solid transparent; }
+nav button.on { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+main { max-width: 1000px; margin: 0 auto; padding: 20px 24px 60px; }
+section { display: none; }
+section.on { display: block; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; margin-bottom: 16px; }
+.card h2 { font-size: 17px; margin: 0 0 6px; }
+.hint { color: var(--muted); font-size: 13.5px; margin: 0 0 12px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+input, select, textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 7px;
+  background: var(--bg); color: var(--text); font: inherit; }
+textarea { min-height: 64px; resize: vertical; }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 14px; }
+button.go { background: var(--accent); color: #fff; border: 0; border-radius: 7px; padding: 9px 18px;
+  font-size: 15px; cursor: pointer; }
+button.go:disabled { opacity: .5; cursor: wait; }
+button.ghost { background: none; border: 1px solid var(--line); color: var(--text); border-radius: 7px;
+  padding: 8px 14px; cursor: pointer; font-size: 14px; }
+.big { font-size: 30px; font-weight: 700; margin: 4px 0; }
+.badge { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: 13px; font-weight: 600; }
+.b-ok { background: var(--ok-soft); color: var(--ok); }
+.b-warn { background: var(--warn-soft); color: var(--warn); }
+.b-bad { background: var(--bad-soft); color: var(--bad); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+td, th { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 13px; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.expl { color: var(--muted); font-size: 13px; }
+.passage { border: 1px solid var(--line); border-radius: 8px; margin-bottom: 10px; overflow: hidden; }
+.passage summary { padding: 9px 12px; cursor: pointer; background: var(--accent-soft); font-size: 14px; }
+.passage pre { margin: 0; padding: 12px; white-space: pre-wrap; font: 12.5px/1.45 ui-monospace, Menlo, monospace;
+  background: var(--code); max-height: 420px; overflow: auto; }
+pre.raw { white-space: pre-wrap; font: 12px/1.4 ui-monospace, Menlo, monospace; background: var(--code);
+  padding: 10px; border-radius: 7px; max-height: 360px; overflow: auto; }
+.msg { padding: 10px 12px; border-radius: 8px; margin-top: 12px; white-space: pre-wrap; }
+.msg.err { background: var(--bad-soft); color: var(--bad); }
+.msg.info { background: var(--accent-soft); }
+.spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid var(--line);
+  border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; vertical-align: -3px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+code { background: var(--code); padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+@media (max-width: 600px) { header, main { padding-left: 16px; padding-right: 16px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>T1 – Volatilità implicita</h1>
+  <p class="sub">Interfaccia locale del progetto: tutto gira su questo computer, niente viene inviato fuori.</p>
+  <nav>
+    <button data-tab="iv" class="on">Calcola una volatilità</button>
+    <button data-tab="ask">Domanda ai paper</button>
+    <button data-tab="wrds">Run sui dati WRDS</button>
+    <button data-tab="doctor">Controllo ambiente</button>
+  </nav>
+</header>
+
+<main>
+<!-- ============ CALCOLO ============ -->
+<section id="tab-iv" class="on">
+  <div class="card">
+    <h2>Volatilità implicita di una quotazione</h2>
+    <p class="hint">Come il comando <code>t1.py iv</code>. Prezzo, forward e strike nella stessa unità (per esempio punti indice). Per i decimali puoi usare il punto o la virgola.</p>
+    <div class="grid">
+      <div><label>Tipo</label><select id="iv-type"><option value="call">Call</option><option value="put">Put</option></select></div>
+      <div><label>Prezzo dell'opzione</label><input id="iv-price" value="2.0"></div>
+      <div><label>Forward (F)</label><input id="iv-forward" value="100"></div>
+      <div><label>Strike (K)</label><input id="iv-strike" value="110"></div>
+      <div><label>Scadenza T (anni)</label><input id="iv-maturity" value="1.0"></div>
+      <div><label>Fattore di sconto D (facoltativo)</label><input id="iv-discount" value="1.0"></div>
+      <div><label>Metodo</label>
+        <select id="iv-solver">
+          <option value="production">Motore completo (consigliato)</option>
+          <option value="thiophene_plus">ThiopheneIV + polish</option>
+          <option value="thiophene_core">ThiopheneIV base (fedele al paper)</option>
+          <option value="lbr">Let's Be Rational (Jäckel)</option>
+          <option value="newton_log">Newton</option>
+          <option value="brent">Brent</option>
+        </select></div>
+    </div>
+    <div class="row"><button class="go" id="iv-go">Calcola</button>
+      <span class="expl">Esempio: call, prezzo 2, forward 100, strike 110, 1 anno → circa 13,5%.</span></div>
+    <div id="iv-out"></div>
+  </div>
+</section>
+
+<!-- ============ DOMANDA ============ -->
+<section id="tab-ask">
+  <div class="card">
+    <h2>Domanda ai paper</h2>
+    <p class="hint">Come <code>t1.py ask … --backend offline</code>: l'assistente non scrive una risposta, ma mostra i passaggi dei paper più pertinenti, con pagina e riga. Funziona meglio con domande in inglese e con le parole dei paper (OTM, polish, seed, Bachelier, Halley…).</p>
+    <label>Domanda</label>
+    <textarea id="ask-q">Which objective does ThiopheneIV use for c &gt; 1/2?</textarea>
+    <div class="grid" style="margin-top:12px">
+      <div><label>Architettura</label>
+        <select id="ask-arch">
+          <option value="rag">RAG – solo i passaggi pertinenti (consigliato)</option>
+          <option value="kag">KAG – mappa dei concetti</option>
+          <option value="cag">CAG – testo completo dei paper</option>
+        </select></div>
+      <div><label>Calcola anche una volatilità?</label>
+        <select id="ask-withq"><option value="">No</option><option value="1">Sì, con i dati della scheda "Calcola"</option></select></div>
+    </div>
+    <div class="row"><button class="go" id="ask-go">Cerca nei paper</button></div>
+    <div id="ask-out"></div>
+  </div>
+</section>
+
+<!-- ============ WRDS ============ -->
+<section id="tab-wrds">
+  <div class="card">
+    <h2>Run completo sui dati WRDS / OptionMetrics</h2>
+    <p class="hint">Esegue in sequenza <code>optionmetrics</code>, <code>om-report</code> e il controllo della versione: sono gli stessi comandi che lanciavi nel Terminale. Mostra <b>solo numeri riassuntivi</b>, mai singole quotazioni. Ci vogliono alcuni minuti.</p>
+    <div class="grid" style="grid-template-columns:1fr">
+      <div><label>File dei prezzi delle opzioni (option_prices.csv)</label><input id="w-options" value="~/Desktop/WRDS/option_prices.csv"></div>
+      <div><label>File dei forward (forward_price.csv)</label><input id="w-forward" value="~/Desktop/WRDS/forward_price.csv"></div>
+      <div><label>File dei tassi (zero_curve.csv)</label><input id="w-zero" value="~/Desktop/WRDS/zero_curve.csv"></div>
+      <div><label>Cartella dei risultati (vuoto = nuova cartella con data e ora sulla Scrivania)</label><input id="w-out" value=""></div>
+      <div><label>Cartella del report (vuoto = nuova cartella con data e ora sulla Scrivania)</label><input id="w-rep" value=""></div>
+    </div>
+    <p class="expl">Impostazioni usate: <code>t1_system/configs/spx_aug2025_research.toml</code> (SPXW PM, agosto 2025, scadenze 7–90 giorni).</p>
+    <div class="row"><button class="go" id="w-go">Avvia il run</button><span id="w-status" class="expl"></span></div>
+    <div id="w-out-box"></div>
+  </div>
+</section>
+
+<!-- ============ DOCTOR ============ -->
+<section id="tab-doctor">
+  <div class="card">
+    <h2>Controllo dell'ambiente</h2>
+    <p class="hint">Come <code>t1.py doctor</code>: verifica i programmi installati, l'impronta del codice di Jäckel, la versione del motore e fa un calcolo di prova.</p>
+    <div class="row"><button class="go" id="d-go">Esegui il controllo</button></div>
+    <div id="d-out"></div>
+  </div>
+</section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === "tab-" + b.dataset.tab));
+});
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pct = (x, d = 4) => x == null ? "—" : (100 * x).toLocaleString("it-IT", {minimumFractionDigits: d, maximumFractionDigits: d}) + "%";
+const num = (x) => x == null ? "—" : (typeof x === "number" ? (Math.abs(x) < 1e-3 && x !== 0 ? x.toExponential(3) : x.toLocaleString("it-IT", {maximumFractionDigits: 10})) : esc(x));
+
+async function post(path, body) {
+  const r = await fetch(path, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+  return r.json();
+}
+function busy(btn, on, label) { btn.disabled = on; if (label) btn.textContent = label; }
+
+const STATUS = {
+  OK: ["b-ok", "Calcolo riuscito, tutti i controlli superati."],
+  OK_FALLBACK_LBR: ["b-ok", "Riuscito con la riserva Let's Be Rational."],
+  OK_FALLBACK_BRENT: ["b-ok", "Riuscito con la riserva Brent."],
+  OK_MICRO_ATM_BACHELIER: ["b-ok", "Caso microscopico, risolto con il ramo di Bachelier."],
+  OK_MICRO_ATM_LBR: ["b-ok", "Caso microscopico, risolto con Let's Be Rational."],
+  ACCURACY_WARNING: ["b-warn", "Stima migliore disponibile, ma la verifica non rispetta la tolleranza."],
+  BELOW_INTRINSIC: ["b-bad", "Prezzo sotto il valore intrinseco: nessuna volatilità può dare questo prezzo."],
+  ABOVE_UPPER_BOUND: ["b-bad", "Prezzo sopra il massimo possibile (il forward)."],
+  INVALID_INPUT: ["b-bad", "Dati di ingresso non validi."],
+  FAILED: ["b-bad", "Nessun risultato valido."],
+};
+function statusBadge(s) {
+  const [cls, txt] = STATUS[s] || [s && s.startsWith("OK") ? "b-ok" : "b-warn", ""];
+  return `<span class="badge ${cls}">${esc(s)}</span> <span class="expl">${esc(txt)}</span>`;
+}
+function ivTable(r) {
+  const rows = [
+    ["Volatilità implicita σ", r.sigma == null ? "—" : pct(r.sigma, 6), "Il risultato."],
+    ["Volatilità totale v = σ√T", num(r.v), "Quello che il solver calcola; σ = v / √T."],
+    ["Metodo", esc(r.solver), ""],
+    ["Percorso", esc((r.path || []).join(" → ")), "I passi eseguiti, in ordine."],
+    ["x = ln(F/K)", num(r.x), "Distanza dello strike dal forward (mossa 3)."],
+    ["c", num(r.c), "Prezzo OTM come frazione del forward (mossa 3)."],
+    ["Era ITM?", r.was_itm ? "Sì, convertita in OTM" : "No", ""],
+    ["Residuo", num(r.residual), "Prova del nove: differenza relativa tra il prezzo ricalcolato e quello dato."],
+    ["Condizionamento κ", num(r.kappa), "Quanto un errore sul prezzo si ingrandisce sulla volatilità (sotto 1 = caso facile)."],
+    ["Errore relativo stimato", num(r.est_rel_iv_error), "κ × residuo."],
+    ["Segnalazioni", esc((r.flags || []).join(", ") || "nessuna"), ""],
+    ["Note", esc((r.notes || []).join("; ") || "—"), ""],
+    ["Versione del motore", esc(r.engine_version), ""],
+  ];
+  return `<table><tr><th>Voce</th><th>Valore</th><th>Che cosa vuol dire</th></tr>${rows.map(([a, b, c]) =>
+    `<tr><td>${a}</td><td class="num">${b}</td><td class="expl">${c}</td></tr>`).join("")}</table>`;
+}
+function ivBody() {
+  return {option_type: $("iv-type").value, price: $("iv-price").value, forward: $("iv-forward").value,
+    strike: $("iv-strike").value, maturity: $("iv-maturity").value, discount: $("iv-discount").value,
+    solver: $("iv-solver").value};
+}
+function renderIV(res) {
+  if (res.error) return `<div class="msg err">${esc(res.error)}</div>`;
+  const r = res.result;
+  return `<div style="margin-top:16px"><div>${statusBadge(r.status)}</div>
+    <div class="big">${r.sigma == null ? "—" : pct(r.sigma, 4)}</div>${ivTable(r)}</div>`;
+}
+
+$("iv-go").onclick = async () => {
+  const b = $("iv-go"); busy(b, true);
+  try { $("iv-out").innerHTML = renderIV(await post("/api/iv", ivBody())); }
+  catch (e) { $("iv-out").innerHTML = `<div class="msg err">${esc(e)}</div>`; }
+  busy(b, false);
+};
+
+$("ask-go").onclick = async () => {
+  const b = $("ask-go"); busy(b, true);
+  $("ask-out").innerHTML = `<div class="msg info"><span class="spinner"></span> Cerco nei paper…</div>`;
+  try {
+    const body = Object.assign(ivBody(), {question: $("ask-q").value, architecture: $("ask-arch").value, with_quote: !!$("ask-withq").value});
+    const res = await post("/api/ask", body);
+    if (res.error) { $("ask-out").innerHTML = `<div class="msg err">${esc(res.error)}</div>`; }
+    else {
+      let h = "";
+      const meta = res.meta && (res.meta.retrieval || res.meta);
+      if (meta && meta.weak_match) h += `<div class="msg err">Corrispondenza debole: forse i paper non trattano questa domanda.</div>`;
+      if (res.architecture === "cag") {
+        h += `<div class="msg info">CAG passa all'assistente il testo completo dei paper (${(res.full_text_chars || 0).toLocaleString("it-IT")} caratteri): non c'è una selezione di passaggi da mostrare. Per leggere i passaggi pertinenti usa RAG o KAG.</div>`;
+      } else {
+        h += `<p class="hint" style="margin-top:14px">${res.passages.length} passaggi, dal più pertinente. Clicca per aprirli.</p>`;
+        h += res.passages.map((p, i) => `<details class="passage" ${i < 2 ? "open" : ""}><summary><b>${esc(p.id)}</b> · ${esc(p.header)}</summary><pre>${esc(p.text)}</pre></details>`).join("");
+      }
+      if (res.iv) h += `<h2 style="font-size:16px;margin-top:18px">Calcolo eseguito dallo strumento</h2>` + renderIV(res.iv);
+      $("ask-out").innerHTML = h;
+    }
+  } catch (e) { $("ask-out").innerHTML = `<div class="msg err">${esc(e)}</div>`; }
+  busy(b, false);
+};
+
+function wrdsSummary(s) {
+  const om = (s.optionmetrics || {}).json || {}, rep = (s.om_report || {}).json || {}, v = s.version_check || {};
+  const checks = om.checks || {}; const nPass = Object.values(checks).filter(x => x === "pass").length;
+  const acc = rep.accuracy_share_C1 || {}, us = rep.us_per_call || {};
+  const names = {production: "Motore completo", thiophene_plus: "ThiopheneIV + polish", lbr: "Let's Be Rational",
+    brent: "Brent", newton_log: "Newton", thiophene_core: "ThiopheneIV base"};
+  const micro = v.micro_counts || {};
+  let h = `<h2 style="font-size:16px;margin-top:18px">Riepilogo</h2><table>
+    <tr><th>Che cosa</th><th>Valore</th></tr>
+    <tr><td>Stato</td><td>${statusBadge(om.status)}</td></tr>
+    <tr><td>Versione del motore (dal manifest)</td><td>${esc(v.engine_version)} · creato ${esc(v.created_utc)}</td></tr>
+    <tr><td>Righe in ingresso</td><td class="num">${num((om.input_rows || {}).options)}</td></tr>
+    <tr><td>Quotazioni dopo i filtri / selezionate (OTM)</td><td class="num">${num(om.n_quotes)} / ${num(om.n_selected)}</td></tr>
+    <tr><td>Volatilità valide / bloccate</td><td class="num">${num(om.n_ok_mid)} / ${num(om.n_blocking)}</td></tr>
+    <tr><td>Errori di lettura</td><td class="num">${num(om.parse_errors)}</td></tr>
+    <tr><td>Controlli superati</td><td class="num">${nPass} su ${Object.keys(checks).length}</td></tr>
+    <tr><td>Stati del caso microscopico (bid / mid / ask)</td><td class="num">${num(micro.bid)} / ${num(micro.mid)} / ${num(micro.ask)}</td></tr>
+    <tr><td>IV di OptionMetrics dentro il nostro bid–ask</td><td class="num">${pct(rep.share_om_inside_bid_ask, 2)}</td></tr>
+    <tr><td>Differenza mediana con OptionMetrics</td><td class="num">${num(rep.om_diff_median)}</td></tr></table>
+    <h2 style="font-size:16px;margin-top:18px">Precisione (C1) e tempi per metodo</h2>
+    <table><tr><th>Metodo</th><th>Quota C1</th><th>µs per opzione</th></tr>
+    ${Object.keys(names).map(k => `<tr><td>${names[k]}</td><td class="num">${pct(acc[k])}</td><td class="num">${num(us[k])}</td></tr>`).join("")}
+    </table><p class="expl">I tempi di Let's Be Rational (codice C++) non sono confrontabili con quelli degli altri metodi (Python).</p>`;
+  return h;
+}
+
+$("w-go").onclick = async () => {
+  const b = $("w-go"); busy(b, true, "Run in corso…");
+  $("w-status").innerHTML = `<span class="spinner"></span> Può richiedere alcuni minuti: non chiudere questa pagina né la finestra del Terminale.`;
+  $("w-out-box").innerHTML = "";
+  try {
+    const res = await post("/api/wrds", {options: $("w-options").value, forward: $("w-forward").value,
+      zero: $("w-zero").value, out: $("w-out").value, report: $("w-rep").value});
+    let h = "";
+    if (res.error) h += `<div class="msg err">${esc(res.error)}</div>`;
+    if (res.steps && res.steps.optionmetrics && res.steps.optionmetrics.json && res.steps.version_check) h += wrdsSummary(res.steps);
+    if (res.results_dir) h += `<div class="msg info">Risultati salvati in <code>${esc(res.results_dir)}</code><br>Report in <code>${esc(res.report_dir)}</code></div>`;
+    if (res.steps) h += `<details style="margin-top:12px"><summary>Output completo dei comandi (solo aggregati)</summary><pre class="raw">${esc(JSON.stringify(res.steps, null, 1))}</pre></details>`;
+    $("w-out-box").innerHTML = h;
+  } catch (e) { $("w-out-box").innerHTML = `<div class="msg err">${esc(e)}</div>`; }
+  $("w-status").textContent = ""; busy(b, false, "Avvia il run");
+};
+
+$("d-go").onclick = async () => {
+  const b = $("d-go"); busy(b, true);
+  $("d-out").innerHTML = `<div class="msg info"><span class="spinner"></span> Controllo in corso…</div>`;
+  try {
+    const res = await post("/api/doctor", {});
+    if (res.error) { $("d-out").innerHTML = `<div class="msg err">${esc(res.error)}</div>`; }
+    else {
+      const r = res.result, pk = r.packages || {};
+      const missing = Object.entries(pk).filter(([, v]) => v === "MANCANTE").map(([k]) => k);
+      $("d-out").innerHTML = `<table style="margin-top:14px">
+        <tr><td>Python</td><td>${esc(r.python)}</td></tr>
+        <tr><td>Librerie</td><td>${missing.length ? `<span class="badge b-bad">mancanti: ${esc(missing.join(", "))}</span>` : `<span class="badge b-ok">tutte presenti</span>`}</td></tr>
+        <tr><td>Codice di Jäckel (impronte dei sorgenti)</td><td>${(r.lbr_r1520_archive_sha256_ok || r.lbr_r1520_sources_sha256_ok) ? `<span class="badge b-ok">verificata</span>` : `<span class="badge b-bad">non verificata</span>`} <span class="expl">${esc(r.lbr_version)}</span></td></tr>
+        <tr><td>Calcolo di prova</td><td>${statusBadge((r.engine_smoke || {}).status)} σ = ${pct((r.engine_smoke || {}).sigma, 4)}</td></tr>
+      </table><details style="margin-top:10px"><summary>Dettagli</summary><pre class="raw">${esc(JSON.stringify(r, null, 1))}</pre></details>`;
+    }
+  } catch (e) { $("d-out").innerHTML = `<div class="msg err">${esc(e)}</div>`; }
+  busy(b, false);
+};
+</script>
+</body>
+</html>

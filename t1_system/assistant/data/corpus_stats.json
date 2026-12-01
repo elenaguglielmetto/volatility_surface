@@ -1,0 +1,28 @@
+{
+ "thiophene_iv_mdpi.tex": {
+  "sha256": "400922c26df55f6bd97f64418565b70706add99e16fca5b748587509908c35ad",
+  "n_chunks": 75,
+  "n_page_matched": 66,
+  "lines_covered": 1903
+ },
+ "LF2026_ThiopheneIV__arXiv2605.22427v3.pdf": {
+  "sha256": "868e062e397c70afd65d839e023a43c205fb07e6d509ec7c09e5e8f528b65119",
+  "pages": 26
+ },
+ "BSIV-Bounds.tex": {
+  "sha256": "7873274f37874a98634e3a462acc53a9e11c6d3b3d74ba0ee2d3d38bf3cef8ae",
+  "n_chunks": 27,
+  "n_page_matched": 24,
+  "lines_covered": 383
+ },
+ "BSIV-Bounds.bbl": {
+  "sha256": "bedc50b79874bd58ee1d42285a4df60c662c2a8fe47e5f3884f509a5c2471b9d",
+  "n_chunks": 2,
+  "n_page_matched": 1,
+  "lines_covered": 101
+ },
+ "CHS2024_TighterIVBounds__arXiv2302.08758v2.pdf": {
+  "sha256": "8114dcbe6ccca4793bd76bda0b4c465c23421ae6d59619a781c32dac81ebcba5",
+  "pages": 12
+ }
+}

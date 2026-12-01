@@ -1,0 +1,77 @@
+# Configurazione di ricerca iniziale T1: SPX (SECID 108105), SPXW con regolamento PM, AGOSTO 2025 (1-29), 7-90 giorni.
+# Scelte di ricerca difendibili (2026-11-17); motivazioni e fonti in docs/T1_OPTIONMETRICS.md §3 e §4.
+# Le convenzioni non specificate qui vengono da DEFAULTS in t1_system/market/optionmetrics.py (identiche a
+# optionmetrics_default.toml). Controlli BLOCCANTI: se una convenzione non può essere convalidata sui dati,
+# l'elaborazione si ferma e non esporta nessuna IV (solo un rapporto aggregato *_CHECKS_FAILED.json).
+
+# ---- pipeline
+solver = "production"                  # motore di produzione T1 (non modificato)
+forward_mode = "given"                 # forward = OptionMetrics Forward Price; sconto = curva zero OptionMetrics
+sides = ["bid", "mid", "ask"]          # mid = prezzo primario; bid/ask = intervallo di IV
+otm_only = true                        # gamba OTM rispetto al forward abbinato (call se K >= F, put se K < F)
+compute_itm_legs = false
+max_relative_spread = 0.5              # oltre: WIDE_SPREAD (solo avvertimento)
+allow_non_european_as_european = false
+
+[optionmetrics]
+currency = "USD"
+strike_divisor = 1000.0                # [VERIFICATO] manuale p. 19
+prices_per_contract = false            # [VERIFICATO indirettamente] manuale p. 35; controllo P1
+expected_contract_size = 100.0         # [VERIFICATO] manuale p. 20; moltiplicatore SPX 100 (Cboe)
+timezone = "America/New_York"
+quote_time = "15:59"                   # [VERIFICATO] manuale pp. 19, 38
+pm_expiry_time = "16:00"               # [NON VERIFICATO l'orario] "market close" (manuale p. 20); impatto in docs §3
+am_expiry_time = "09:30"               # usato solo per le righe AM, che sono escluse dal campione
+# [VERIFICATO] chiusure anticipate NYSE 2025 alle 13:00 ET (opzioni idonee fino alle 13:15): 3/7, 28/11 e 24/12
+# (calendario NYSE). Con osservazioni 1-29/8 e 7-90 giorni le scadenze possibili vanno dall'8/8 al 27/11/2025:
+# nessuna cade in una chiusura anticipata, ma la regola resta attiva (flag EARLY_CLOSE_EXPIRY; osservazione bloccata).
+early_close = { "2025-07-03" = "13:00", "2025-11-28" = "13:00", "2025-12-24" = "13:00" }
+saturday_expiry = "reject"             # nessuna scadenza SPXW di sabato attesa nel 2025: se compare, si blocca
+forward_source = "forward_table"       # [VERIFICATO] forward per (secid, expiration, AMSettlement) (manuale p. 22)
+forward_mismatch_rel_tol = 1e-4
+
+[optionmetrics.settlement]
+options_fields = ["am_settlement"]     # [VERIFICATO] 1 = apertura (AM), 0 = chiusura (PM) (manuale p. 20)
+forward_fields = ["amsettlement"]      # [VERIFICATO] manuale p. 22
+am_codes = ["1"]
+pm_codes = ["0"]
+report_only_fields = ["am_set_flag"]   # [NON VERIFICATO] solo tabulato nel manifest
+
+[optionmetrics.exercise]
+european_codes = ["E"]                 # [VERIFICATO] manuale p. 17
+american_codes = ["A"]
+
+[optionmetrics.zero_curve]
+rate_unit = "verify"                   # [NON VERIFICATO] unità non dichiarata dal manuale: determinata dai dati
+# Intervallo plausibile dei tassi zero (decimali) per agosto 2025, scadenze <= 1 anno: il FOMC ha mantenuto i fed
+# funds al 4.25-4.50% il 30/7/2025 (taglio successivo solo il 17/9/2025). [0.02, 0.07] rende disgiunte le letture
+# percentuale (4.x) e decimale (0.04x): se nessuna o entrambe sono compatibili, l'elaborazione si ferma (controllo C1).
+expected_rate_range_decimal = [0.02, 0.07]
+day_count_basis = 365.0                # [VERIFICATO] Actual/365 (manuale p. 33)
+interpolation = "linear_rate"          # [VERIFICATO] manuale p. 33
+short_end = "flat"                     # con flag CURVE_EXTRAPOLATED_SHORT
+long_end = "forbid"
+rate_bounds = [-0.05, 0.25]
+
+[optionmetrics.sample]
+enabled = true
+secids = [108105]                      # SPX
+date_from = "2025-08-01"
+date_to = "2025-08-29"                 # venerdì 29/8/2025
+dte_min = 7                            # giorni di calendario exdate - date, estremi inclusi
+dte_max = 90
+settlement = "PM"                      # campione omogeneo PM (AMSettlement = 0)
+roots = ["SPXW"]                       # radice verificata dal simbolo (data, C/P e strike coerenti con la riga)
+
+[optionmetrics.strict]
+enabled = true
+max_unknown_settlement_share = 0.0     # C2: nessun codice AMSettlement non documentato tra i candidati
+min_symbol_verified_share = 0.99       # C4: almeno il 99% dei simboli candidati verificabile
+min_forward_match_share = 0.95         # C10
+max_above_upper_share = 0.005          # P1
+sigma_median_range = [0.03, 1.5]       # P2
+max_median_abs_om_iv_diff = 0.02       # P3: differenza mediana assoluta con impl_volatility di OptionMetrics
+max_control_abs_diff = 1e-8            # P4: accordo dei solver di controllo con production
+
+[optionmetrics.controls]
+solvers = ["brent", "thiophene_core"]  # controlli numerici sulla stessa quotazione media

@@ -1,0 +1,94 @@
+# Configurazione OptionMetrics IvyDB US (esportazioni WRDS) per la pipeline T1. Documentazione: docs/T1_OPTIONMETRICS.md
+#
+# STATO DELLE CONVENZIONI ("manuale" = IvyDB US Reference Manual v5.0, rev. 01/12/2021; dettagli in docs §3)
+#   [VERIFICATO]      documentato da WRDS, dal manuale o dalle specifiche Cboe (fonte indicata accanto)
+#   [NON VERIFICATO]  non documentato: mai risolto in silenzio; controllato dai dati o da flag/controlli espliciti
+# Questa è la configurazione GENERICA (nessun filtro di campione, controlli non bloccanti). La configurazione di
+# ricerca SPX ottobre 2025 è configs/spx_oct2025_research.toml.
+
+# ---- pipeline (stesse chiavi di market_default.toml)
+solver = "production"
+forward_mode = "given"                 # obbligatorio: forward e sconto arrivano dall'adapter (Forward Price + curva zero)
+sides = ["bid", "mid", "ask"]
+otm_only = true
+compute_itm_legs = false
+max_relative_spread = 0.5
+allow_non_european_as_european = false # solo esercizio europeo
+
+[optionmetrics]
+currency = "USD"                       # IvyDB US
+strike_divisor = 1000.0                # [VERIFICATO] strike = strike_price / 1000 (WRDS; manuale p. 19)
+prices_per_contract = false            # [VERIFICATO indirettamente] mid usato direttamente in Black-Scholes (manuale p. 35); controllo P1
+expected_contract_size = 100.0         # [VERIFICATO] contratto standard 100 (manuale p. 20)
+date_formats = ["%Y-%m-%d", "%Y%m%d", "%d%b%Y"]
+timezone = "America/New_York"
+quote_time = "15:59"                   # [VERIFICATO] best bid/offer delle 15:59 ET dal 30/7/2009 (manuale pp. 19, 38)
+am_expiry_time = "09:30"               # [NON VERIFICATO l'orario] "market open of the last trading day" (manuale p. 20)
+pm_expiry_time = "16:00"               # [NON VERIFICATO l'orario] "market close of the last trading day" (manuale p. 20)
+saturday_expiry = "previous_friday"    # [NON VERIFICATO] previous_friday | keep | reject
+forward_source = "forward_table"       # forward_table | forward_table_then_option_table | option_table
+forward_mismatch_rel_tol = 1e-4
+
+[optionmetrics.settlement]
+options_fields = ["am_settlement"]     # [VERIFICATO] AMSettlement: 1 = scadenza all'apertura, 0 = alla chiusura (manuale p. 20)
+forward_fields = ["amsettlement"]      # [VERIFICATO] stessa codifica nella tabella Forward Price (manuale p. 22)
+am_codes = ["1"]
+pm_codes = ["0"]
+report_only_fields = ["am_set_flag"]   # [NON VERIFICATO] campo WRDS non descritto nel manuale: solo tabulato, mai usato
+
+[optionmetrics.exercise]
+european_codes = ["E"]                 # [VERIFICATO] E europeo, A americano, ? sconosciuto (manuale p. 17)
+american_codes = ["A"]
+
+[optionmetrics.zero_curve]
+rate_unit = "verify"                   # [NON VERIFICATO] il manuale non dichiara l'unità: 'verify' la determina dai dati
+expected_rate_range_decimal = [0.01, 0.10]   # solo se univoca rispetto a questo intervallo, altrimenti errore
+day_count_basis = 365.0                # [VERIFICATO] Actual/365 (manuale p. 33); Days = giorni a scadenza (p. 23)
+interpolation = "linear_rate"          # [VERIFICATO] lineare tra i due nodi più vicini (manuale p. 33)
+short_end = "flat"                     # prima del primo nodo: flat (con flag) | forbid
+long_end = "forbid"                    # oltre l'ultimo nodo: forbid | flat (con flag)
+rate_bounds = [-0.05, 0.25]
+
+[optionmetrics.strict]
+enabled = false                        # generica: controlli calcolati e riportati, non bloccanti
+
+# Mappatura dei nomi di colonna: nome canonico (= nome WRDS verificato) -> intestazione nel file.
+# Cambiare solo se l'esportazione usa intestazioni diverse; il confronto ignora maiuscole/minuscole.
+[optionmetrics.columns.options]
+secid = "secid"
+date = "date"
+optionid = "optionid"
+symbol = "symbol"
+exdate = "exdate"
+cp_flag = "cp_flag"
+strike_price = "strike_price"
+best_bid = "best_bid"
+best_offer = "best_offer"
+volume = "volume"
+open_interest = "open_interest"
+impl_volatility = "impl_volatility"
+exercise_style = "exercise_style"
+index_flag = "index_flag"
+am_set_flag = "am_set_flag"
+am_settlement = "am_settlement"
+forward_price = "forward_price"
+contract_size = "contract_size"
+expiry_indicator = "expiry_indicator"
+div_convention = "div_convention"
+
+[optionmetrics.columns.forward]
+secid = "secid"
+date = "date"
+expiration = "expiration"
+amsettlement = "amsettlement"
+forwardprice = "forwardprice"
+div_convention = "div_convention"
+exercise_style = "exercise_style"
+am_set_flag = "am_set_flag"
+ticker = "ticker"
+index_flag = "index_flag"
+
+[optionmetrics.columns.zero]
+date = "date"
+days = "days"
+rate = "rate"

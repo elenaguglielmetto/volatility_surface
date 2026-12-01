@@ -1,0 +1,12 @@
+instrument_id,underlying,quote_time,expiry,option_type,strike,currency,exercise_style,bid,ask,mid,forward,spot,rate,dividend_yield,discount_factor,contract_multiplier,settlement,scenario,sigma_true
+ADV-american,SYNTH,2026-11-16T15:00:00+00:00,2026-12-16T15:00:00+00:00,put,95.0,EUR,american,1.0,1.1,,,100.0,0.03,0.01,,1.0,,american,
+ADV-below_intrinsic,SYNTH,2026-11-16T15:00:00+00:00,2026-12-16T15:00:00+00:00,call,50.0,EUR,european,40.0,40.05,,,100.0,0.03,0.01,,1.0,,below_intrinsic,
+ADV-crossed,SYNTH,2026-11-16T15:00:00+00:00,2026-12-16T15:00:00+00:00,call,100.0,EUR,european,2.8663896392418895,1.8663896392418895,,,100.0,0.03,0.01,,1.0,,crossed,
+ADV-deep_itm_no_time_value,SYNTH,2026-11-16T15:00:00+00:00,2026-12-16T15:00:00+00:00,put,300.0,EUR,european,199.3433432271,199.3433432271,,,100.0,0.03,0.01,,1.0,,deep_itm_no_time_value,
+ADV-expired,SYNTH,2026-11-16T15:00:00+00:00,2026-11-15T15:00:00+00:00,call,100.0,EUR,european,1.0,1.1,,,100.0,0.03,0.01,,1.0,,expired,
+ADV-missing_strike,SYNTH,2026-11-16T15:00:00+00:00,2026-12-16T15:00:00+00:00,call,,EUR,european,1.0,1.1,,,100.0,0.03,0.01,,1.0,,missing_strike,
+ADV-negative_price,SYNTH,2026-11-16T15:00:00+00:00,2026-12-16T15:00:00+00:00,put,90.0,EUR,european,-0.1,0.2,,,100.0,0.03,0.01,,1.0,,negative_price,
+ADV-unknown_exercise,SYNTH,2026-11-16T15:00:00+00:00,2026-12-16T15:00:00+00:00,put,95.0,EUR,,1.0,1.1,,,100.0,0.03,0.01,,1.0,,unknown_exercise,
+ADV-wide_spread,SYNTH,2026-11-16T15:00:00+00:00,2026-12-16T15:00:00+00:00,call,130.0,EUR,european,0.01,2.0,,,100.0,0.03,0.01,,1.0,,wide_spread,
+ADV-wrong_currency,SYNTH,2026-11-16T15:00:00+00:00,2026-12-16T15:00:00+00:00,call,100.0,USD,european,2.3163896392418897,2.4163896392418893,,,100.0,0.03,0.01,,1.0,,wrong_currency,
+ADV-zero_bid,SYNTH,2026-11-16T15:00:00+00:00,2026-12-16T15:00:00+00:00,call,200.0,EUR,european,0.0,0.01,,,100.0,0.03,0.01,,1.0,,zero_bid,

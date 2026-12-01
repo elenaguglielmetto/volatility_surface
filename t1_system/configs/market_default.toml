@@ -1,0 +1,26 @@
+# Configurazione di default della pipeline dati di mercato T1 (docs/T1_MARKET_DATA.md).
+
+# Solver del motore: production (default) | thiophene_core | thiophene_plus | lbr | newton_log | brent
+solver = "production"
+
+# Forward/sconto: auto (given -> carry -> parity) | given | carry | parity
+forward_mode = "auto"
+
+# Lati del prezzo da invertire. bid/ask danno l'intervallo di volatilità implicita.
+sides = ["bid", "mid", "ask"]
+
+# Solo la gamba OTM per ogni strike con call e put valide (raccomandato: la gamba ITM amplifica l'errore relativo)
+otm_only = true
+# Calcolare comunque l'IV delle gambe ITM scartate (solo diagnostica)
+compute_itm_legs = false
+
+# Filtri di qualità
+max_relative_spread = 0.5          # (ask - bid) / mid oltre cui si segnala WIDE_SPREAD (avvertimento)
+# stale_after_seconds = 900        # attivabile se si passa as_of a run()
+
+# Compatibilità con il modello: SOLO esercizio europeo. Cambiare SOLO con una motivazione documentata.
+allow_non_european_as_european = false
+
+# Valuta attesa per sottostante (CURRENCY_MISMATCH se diversa)
+[expected_currency]
+SYNTH = "EUR"

@@ -1,0 +1,4 @@
+instrument_id,underlying,quote_time,expiry,option_type,strike,currency,exercise_style,bid,ask,mid,forward,spot,rate,dividend_yield,discount_factor,contract_multiplier,settlement,scenario,sigma_true
+BAD-1,SYNTH,not-a-date,2026-12-16T15:00:00+00:00,call,100,EUR,european,1,1.1,,,100,0.03,0,,1,,malformed_time,
+BAD-2,SYNTH,2026-11-16T15:00:00,2026-12-16T15:00:00,call,abc,EUR,european,1,1.1,,,100,0.03,0,,1,,malformed_strike,
+OK-1,SYNTH,2026-11-16T15:00:00,2026-12-16T15:00:00,call,100,EUR,european,2.5,2.6,,,100,0.03,0,,1,,naive_time,
