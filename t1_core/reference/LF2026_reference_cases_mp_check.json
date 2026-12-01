@@ -1,0 +1,405 @@
+{
+  "transcription": [
+    {
+      "case": "RC01",
+      "field": "S",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC01",
+      "field": "K",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC01",
+      "field": "T",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC01",
+      "field": "sigma",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC01",
+      "field": "r",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC01",
+      "field": "F",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC01",
+      "field": "exp_x",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC01",
+      "field": "x",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC01",
+      "field": "v_ref",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC01",
+      "field": "ln_c",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC01",
+      "field": "c",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC02",
+      "field": "S",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC02",
+      "field": "K",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC02",
+      "field": "T",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC02",
+      "field": "sigma",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC02",
+      "field": "r",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC02",
+      "field": "exp_x",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC02",
+      "field": "x",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC02",
+      "field": "v_ref",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC02",
+      "field": "ln_c",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC02",
+      "field": "c",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC02",
+      "field": "one_minus_c",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC02",
+      "field": "normalised_vega",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC03",
+      "field": "x",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC03",
+      "field": "c",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC03",
+      "field": "T",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC03",
+      "field": "v_star_multiprecision",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC03",
+      "field": "thiopheneiv_output",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC03",
+      "field": "thiopheneiv_ulp_from_v_star",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC03",
+      "field": "polish_forced_output",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC03",
+      "field": "polish_forced_ulp_from_v_star",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC04",
+      "field": "x",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC04",
+      "field": "exp_x",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC04",
+      "field": "T",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC04",
+      "field": "ln_c",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC04",
+      "field": "C_OTM_with_Kstar_1",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC04",
+      "field": "c",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC04",
+      "field": "ln_m_minus_ln_c",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC04",
+      "field": "v_hat_branch",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC04",
+      "field": "m_over_v_hat",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC04",
+      "field": "v_ref_120_digits",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC04",
+      "field": "rel_diff_branch_vs_ref",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC04",
+      "field": "control_v",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC04",
+      "field": "control_ln_c",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC05",
+      "field": "x",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC05",
+      "field": "exp_x",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC05",
+      "field": "T",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC05",
+      "field": "c",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC05",
+      "field": "beta",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC05",
+      "field": "ln_m_over_beta",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC05",
+      "field": "v",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC05",
+      "field": "m_over_v",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC05",
+      "field": "price_at_v_high_precision",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC06",
+      "field": "x_approx",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC06",
+      "field": "exp_x_approx",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC06",
+      "field": "c",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC07",
+      "field": "Fstar_over_Kstar",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC07",
+      "field": "v",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC07",
+      "field": "c_ref",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC08",
+      "field": "Fstar_over_Kstar",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC08",
+      "field": "v",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC08",
+      "field": "c_ref",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC09",
+      "field": "Fstar_over_Kstar",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC09",
+      "field": "v",
+      "found_in_declared_lines": true
+    },
+    {
+      "case": "RC09",
+      "field": "c_ref",
+      "found_in_declared_lines": true
+    }
+  ],
+  "mp_checks": {
+    "RC01": {
+      "x_published_minus_ln(100/100.5)_in_ulp": 25.835280116300485,
+      "exp_x_published_equals_double(100/100.5)": true,
+      "x_published_equals_math.log(100/100.5)": true,
+      "v_ref_published_equals_0.05*sqrt(0.01)_double": true,
+      "c_mp_at_published_inputs": "0.00041960197442161555836",
+      "c_published_ulp_from_mp": 150.33678422411222,
+      "ln_c_published_ulp_from_mp": 21.865565030470442,
+      "c_published_rel_diff_from_mp": 1.9422628824011362e-14,
+      "diagnosi": "c pubblicato a circa 2e-14 relativo (150 ulp) dal Black esatto agli input pubblicati; ln c pubblicato = math.log(c pubblicato). Valori probabilmente calcolati in doppia precisione (A39)."
+    },
+    "RC02": {
+      "x_published_equals_math.log(100/100.01)": true,
+      "v_ref_published_equals_3*sqrt(10)_double": true,
+      "c_published_ulp_from_mp": 11.132787528017591,
+      "one_minus_c_published_ulp_from_mp": 2918393.4537446434,
+      "ln_c_published_ulp_from_mp": 2902248.004013942,
+      "one_minus_c_published_vs_1_minus_c_published_double": 0.0,
+      "normalised_vega_mp": "5.18942e-6",
+      "one_minus_c_mp": "2.1015410250754499e-6",
+      "one_minus_c_published_rel_diff_from_mp": 5.881339880776852e-10,
+      "ln_c_mp": "-2.1015432333158837e-6",
+      "ln_c_published_rel_diff_from_mp": 5.84879635481982e-10,
+      "diagnosi": "1-c pubblicato = 1 - c_pubblicato in double: circa 9 cifre corrette. ln c pubblicato con la stessa precisione. Da non usare come riferimento ad alta precisione (A39)."
+    },
+    "RC03": {
+      "v_star_mp": "7.78118401546138395633776",
+      "v_star_published_digits_agree": true,
+      "thiopheneiv_output_ulp_from_mp_v_star": 1.857085274373315,
+      "polish_forced_output_ulp_from_mp_v_star": 608.8570852743733
+    },
+    "RC04": {
+      "exp_x_published_equals_double_exp(-1e-14)": true,
+      "c_published_ulp_from_exp(-100)": 0.31546252512837003,
+      "C_OTM_published_ulp_from_Fstar*c": 0.3355801856257956,
+      "ln_m_minus_ln_c_mp": "67.76380869808336",
+      "v_ref_mp": "9.1556044197471387261e-16",
+      "v_ref_published_ulp_from_mp": 0.14861530348439556,
+      "v_hat_rel_diff_from_mp": 4.922275797097167e-15,
+      "control_ln_c_mp_at_v_1.25e-15": "-71.4379971052891"
+    },
+    "RC05": {
+      "beta_mp": "9.9999999499999999e-17",
+      "ln_m_over_beta_mp": "18.420680748952366",
+      "price_at_published_v_mp": "1.000000000000001e-16",
+      "m_over_v_mp": "5.0120242380448841"
+    },
+    "RC06": {
+      "x_used_our_choice": "-720.0010983140919",
+      "exp_x_used": "2.03e-313",
+      "c": "5e-324",
+      "note": "Nessun output pubblicato; il test verificherà solo che il seed riparato sia finito e > 0."
+    },
+    "RC07": {
+      "c_mp_at_rounded_inputs": "4.444355276e-5",
+      "c_ref_published": 4.42e-05,
+      "agrees_to_3_significant_digits": false,
+      "ipotesi_AI_T_10_su_252": {
+        "v": 0.02988071523335984,
+        "c_mp": "4.417701489e-5",
+        "agrees_to_3_significant_digits": true
+      }
+    },
+    "RC08": {
+      "c_mp_at_rounded_inputs": "0.004943875835",
+      "c_ref_published": 0.00494,
+      "agrees_to_3_significant_digits": true
+    },
+    "RC09": {
+      "c_mp_at_rounded_inputs": "0.0007650528902",
+      "c_ref_published": 0.000765,
+      "agrees_to_3_significant_digits": true
+    }
+  },
+  "transcription_failures": 0
+}

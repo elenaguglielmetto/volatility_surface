@@ -1,0 +1,60 @@
+{
+ "status": "OK",
+ "output_dir": "examples/outputs/spx_aug2025_synthetic",
+ "input_rows": {
+  "options": 304,
+  "forward": 19,
+  "zero": 32
+ },
+ "sample_exclusions": {
+  "dte_below_min": 16,
+  "settlement_not_PM": 48,
+  "dte_above_max": 32,
+  "date": 32,
+  "secid": 16
+ },
+ "n_quotes": 160,
+ "n_selected": 80,
+ "n_blocking": 0,
+ "n_ok_mid": 80,
+ "status_mid": {
+  "NOT_COMPUTED": 80,
+  "OK": 80
+ },
+ "flag_counts": {
+  "NOT_SELECTED_ITM_LEG": 80
+ },
+ "parse_errors": 0,
+ "rate_unit_used": "percent",
+ "checks": {
+  "C1_rate_unit": "pass",
+  "C2_settlement_codes": "pass",
+  "C3_forward_settlement_codes": "pass",
+  "C4_symbol_root": "pass",
+  "C5_cboe_consistency": "pass",
+  "C6_sample_nonempty": "pass",
+  "C7_european": "pass",
+  "C8_index_flag": "pass",
+  "C9_curve_coverage": "pass",
+  "C10_forward_match": "pass",
+  "P1_prices_per_unit": "pass",
+  "P2_sigma_plausible": "pass",
+  "P3_om_iv_agreement": "pass",
+  "P4_control_brent": "pass",
+  "P4_control_thiophene_core": "pass"
+ },
+ "controls": {
+  "brent": {
+   "n": 80,
+   "n_not_finite": 0,
+   "max_abs_diff": 1.4710455076283324e-15,
+   "p99_abs_diff": 1.4155343563970746e-15
+  },
+  "thiophene_core": {
+   "n": 80,
+   "n_not_finite": 0,
+   "max_abs_diff": 3.497202527569243e-15,
+   "p99_abs_diff": 3.2751579226442118e-15
+  }
+ }
+}

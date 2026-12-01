@@ -1,0 +1,8 @@
+# Sorgenti arXiv. Origine: https://arxiv.org/e-print/2605.22427v3 (scaricato 2026-11-13)
+384aa4cf1c52fcaa2e24328f1ffe9d6d6c0e16adfcb8f29a9684bc47ca09ff58  LF2026_ThiopheneIV__arXiv2605.22427v3/arXiv-2605.22427v3.tar.gz
+400922c26df55f6bd97f64418565b70706add99e16fca5b748587509908c35ad  LF2026_ThiopheneIV__arXiv2605.22427v3/thiophene_iv_mdpi.tex
+5e8bdc70d609aeafa3ba3c9c6b8f4527248aba92f66d72c6b948078a8478994a  LF2026_ThiopheneIV__arXiv2605.22427v3/00README.json
+# Origine: https://arxiv.org/e-print/2302.08758v2 (scaricato 2026-11-13; arXiv v2 2024-10-01, journal-ref Operations Research Letters 57:107189, DOI 10.1016/j.orl.2024.107189; licenza arXiv non-exclusive distribution 1.0)
+bedc50b79874bd58ee1d42285a4df60c662c2a8fe47e5f3884f509a5c2471b9d  CHS2024_TighterIVBounds__arXiv2302.08758v2/BSIV-Bounds.bbl
+7873274f37874a98634e3a462acc53a9e11c6d3b3d74ba0ee2d3d38bf3cef8ae  CHS2024_TighterIVBounds__arXiv2302.08758v2/BSIV-Bounds.tex
+fc28e19c05a6622aa2de0c1bcf6ff47f91570858ab28f487a62c5458f84ac0bb  CHS2024_TighterIVBounds__arXiv2302.08758v2/arXiv-2302.08758v2.tar.gz

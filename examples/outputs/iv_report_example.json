@@ -1,0 +1,20 @@
+{
+ "sigma": 0.12458279800151964,
+ "v": 0.035716778097059435,
+ "status": "OK",
+ "solver": "production",
+ "path": [
+  "thiophene_core",
+  "polish_jaeckel_newton"
+ ],
+ "x": -0.03077165866675366,
+ "c": 0.00390625,
+ "was_itm": false,
+ "itm_amplification": 1.0,
+ "residual": 4.440892098500626e-16,
+ "kappa": 0.3913317847366431,
+ "est_rel_iv_error": 1.7378622307291063e-16,
+ "flags": [],
+ "notes": [],
+ "engine_version": "t1_system 1.2.0 (2026-11-22)"
+}

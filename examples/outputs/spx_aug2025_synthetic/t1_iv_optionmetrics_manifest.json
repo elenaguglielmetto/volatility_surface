@@ -1,0 +1,590 @@
+{
+ "created_utc": "2026-11-17T19:55:45+00:00",
+ "engine_version": "t1_system 1.0.0 (2026-11-16)",
+ "input_sha256": "54a9733eeb82ba9d920ae8c679147a52ff94104a2867908bd398449927a4a493",
+ "n_quotes": 160,
+ "config": {
+  "solver": "production",
+  "forward_mode": "given",
+  "sides": [
+   "bid",
+   "mid",
+   "ask"
+  ],
+  "otm_only": true,
+  "compute_itm_legs": false,
+  "max_relative_spread": 0.5,
+  "allow_non_european_as_european": false,
+  "optionmetrics": {
+   "currency": "USD",
+   "strike_divisor": 1000.0,
+   "prices_per_contract": false,
+   "expected_contract_size": 100.0,
+   "timezone": "America/New_York",
+   "quote_time": "15:59",
+   "pm_expiry_time": "16:00",
+   "am_expiry_time": "09:30",
+   "early_close": {
+    "2025-07-03": "13:00",
+    "2025-11-28": "13:00",
+    "2025-12-24": "13:00"
+   },
+   "saturday_expiry": "reject",
+   "forward_source": "forward_table",
+   "forward_mismatch_rel_tol": 0.0001,
+   "settlement": {
+    "options_fields": [
+     "am_settlement"
+    ],
+    "forward_fields": [
+     "amsettlement"
+    ],
+    "am_codes": [
+     "1"
+    ],
+    "pm_codes": [
+     "0"
+    ],
+    "report_only_fields": [
+     "am_set_flag"
+    ]
+   },
+   "exercise": {
+    "european_codes": [
+     "E"
+    ],
+    "american_codes": [
+     "A"
+    ]
+   },
+   "zero_curve": {
+    "rate_unit": "verify",
+    "expected_rate_range_decimal": [
+     0.02,
+     0.07
+    ],
+    "day_count_basis": 365.0,
+    "interpolation": "linear_rate",
+    "short_end": "flat",
+    "long_end": "forbid",
+    "rate_bounds": [
+     -0.05,
+     0.25
+    ]
+   },
+   "sample": {
+    "enabled": true,
+    "secids": [
+     108105
+    ],
+    "date_from": "2025-08-01",
+    "date_to": "2025-08-29",
+    "dte_min": 7,
+    "dte_max": 90,
+    "settlement": "PM",
+    "roots": [
+     "SPXW"
+    ]
+   },
+   "strict": {
+    "enabled": true,
+    "max_unknown_settlement_share": 0.0,
+    "min_symbol_verified_share": 0.99,
+    "min_forward_match_share": 0.95,
+    "max_above_upper_share": 0.005,
+    "sigma_median_range": [
+     0.03,
+     1.5
+    ],
+    "max_median_abs_om_iv_diff": 0.02,
+    "max_control_abs_diff": 1e-08
+   },
+   "controls": {
+    "solvers": [
+     "brent",
+     "thiophene_core"
+    ]
+   }
+  }
+ },
+ "config_sha256": "c6d50e3e1875f99c10f7d978f32c7795d67edeb542e08a9ae5f614500780a640",
+ "n_selected": 80,
+ "n_blocking": 0,
+ "flag_counts": {
+  "NOT_SELECTED_ITM_LEG": 80
+ },
+ "status_counts": {
+  "bid": {
+   "NOT_COMPUTED": 80,
+   "OK": 80
+  },
+  "mid": {
+   "NOT_COMPUTED": 80,
+   "OK": 80
+  },
+  "ask": {
+   "NOT_COMPUTED": 80,
+   "OK": 80
+  }
+ },
+ "forward_info": {
+  "secid:108105|2025-08-08T20:00:00+00:00": {
+   "F": 6353.752327,
+   "D": 0.9991602698181131,
+   "discount_source": "given",
+   "forward_source": "given"
+  },
+  "secid:108105|2025-08-15T20:00:00+00:00": {
+   "F": 6357.457729,
+   "D": 0.9983289864798749,
+   "discount_source": "given",
+   "forward_source": "given"
+  },
+  "secid:108105|2025-08-29T20:00:00+00:00": {
+   "F": 6364.795673,
+   "D": 0.9966809183674167,
+   "discount_source": "given",
+   "forward_source": "given"
+  },
+  "secid:108105|2025-09-19T20:00:00+00:00": {
+   "F": 6361.141655,
+   "D": 0.9975021012193687,
+   "discount_source": "given",
+   "forward_source": "given"
+  },
+  "secid:108105|2025-10-30T20:00:00+00:00": {
+   "F": 6395.610604,
+   "D": 0.9896909036323593,
+   "discount_source": "given",
+   "forward_source": "given"
+  },
+  "secid:108105|2025-09-05T20:00:00+00:00": {
+   "F": 6353.752327,
+   "D": 0.9991602698181131,
+   "discount_source": "given",
+   "forward_source": "given"
+  },
+  "secid:108105|2025-10-31T20:00:00+00:00": {
+   "F": 6382.66081,
+   "D": 0.9926530094030565,
+   "discount_source": "given",
+   "forward_source": "given"
+  },
+  "secid:108105|2025-11-21T21:00:00+00:00": {
+   "F": 6392.807265,
+   "D": 0.9903350386351043,
+   "discount_source": "given",
+   "forward_source": "given"
+  },
+  "secid:108105|2025-11-26T21:00:00+00:00": {
+   "F": 6395.161801,
+   "D": 0.9897941421593005,
+   "discount_source": "given",
+   "forward_source": "given"
+  }
+ },
+ "flag_doc": {
+  "MISSING_FIELD": "campo obbligatorio mancante",
+  "INVALID_OPTION_TYPE": "option_type diverso da call/put",
+  "NON_POSITIVE_STRIKE": "strike <= 0 o non finito",
+  "EXPIRED": "scadenza non successiva all'istante di quotazione (T <= 0)",
+  "NO_USABLE_PRICE": "nessun prezzo utilizzabile per il lato richiesto",
+  "NEGATIVE_PRICE": "prezzo negativo",
+  "CROSSED_QUOTE": "bid > ask",
+  "LOCKED_QUOTE": "bid == ask",
+  "ZERO_BID": "bid nullo: l'intervallo IV denaro \u00e8 illimitato inferiormente",
+  "WIDE_SPREAD": "spread relativo oltre la soglia configurata",
+  "MODEL_INCOMPATIBLE": "esercizio non europeo o sconosciuto: la formula di Black europea non si applica",
+  "EXERCISE_OVERRIDE": "esercizio non europeo trattato come europeo per scelta esplicita della configurazione",
+  "CURRENCY_MISMATCH": "valuta diversa da quella attesa per il sottostante",
+  "NO_FORWARD": "forward non disponibile n\u00e9 derivabile",
+  "NO_DISCOUNT": "fattore di sconto non disponibile n\u00e9 derivabile",
+  "INVALID_FORWARD": "forward o fattore di sconto non positivo o non finito",
+  "ASSUMED_UTC": "istante senza fuso orario, interpretato come UTC",
+  "STALE_QUOTE": "quotazione pi\u00f9 vecchia della soglia configurata rispetto all'istante di valutazione",
+  "BELOW_INTRINSIC": "prezzo <= valore intrinseco scontato: non invertibile",
+  "ABOVE_UPPER_BOUND": "prezzo oltre il limite superiore di non arbitraggio",
+  "ITM_QUOTE": "quotazione ITM: l'errore relativo \u00e8 amplificato dalla sottrazione dell'intrinseco",
+  "ITM_TIME_VALUE_SMALL": "valore temporale minuscolo rispetto al prezzo (amplificazione > 1e4)",
+  "NOT_SELECTED_ITM_LEG": "gamba ITM scartata dalla regola 'solo OTM' (la gamba OTM sullo stesso strike \u00e8 usata)",
+  "ACCURACY_WARNING": "il motore non ha raggiunto la tolleranza sul residuo",
+  "SETTLEMENT_UNKNOWN": "regolamento AM/PM assente o con codice non riconosciuto: nessun join con il forward",
+  "SETTLEMENT_CONFLICT": "i campi di regolamento della riga sono in disaccordo (es. am_settlement vs am_set_flag)",
+  "FORWARD_NOT_MATCHED": "nessuna riga Forward Price con stessi secid, data, scadenza e regolamento AM/PM",
+  "FORWARD_AMBIGUOUS": "pi\u00f9 righe Forward Price con la stessa chiave e valori diversi",
+  "EXERCISE_CONFLICT": "stile di esercizio diverso tra Option Prices e Forward Price",
+  "CURVE_MISSING_DATE": "nessuna curva zero per la data di osservazione",
+  "CURVE_INVALID": "curva zero della data non valida (scadenze duplicate/non positive o tasso fuori dai limiti: controllare rate_unit)",
+  "CURVE_OUT_OF_RANGE": "scadenza oltre la curva zero ed estrapolazione non ammessa dalla configurazione",
+  "CURVE_EXTRAPOLATED_SHORT": "scadenza prima del primo nodo della curva: tasso estrapolato piatto",
+  "CURVE_EXTRAPOLATED_LONG": "scadenza oltre l'ultimo nodo della curva: tasso estrapolato piatto (solo se long_end = 'flat')",
+  "SATURDAY_EXPIRY_ADJUSTED": "exdate di sabato (convenzione storica): scadenza spostata al venerd\u00ec precedente",
+  "SATURDAY_EXPIRY_KEPT": "exdate di sabato mantenuta per configurazione",
+  "SATURDAY_EXPIRY_REJECTED": "exdate di sabato rifiutata per configurazione",
+  "FORWARD_FROM_OPTION_TABLE": "forward preso da forward_price della tabella Option Prices (Forward Price senza corrispondenza)",
+  "FORWARD_MISMATCH_OPTION_TABLE": "forward_price della tabella Option Prices diverso dal forward della tabella Forward Price",
+  "FORWARD_ATTRIBUTE_MISMATCH": "div_convention o index_flag diversi tra Option Prices e Forward Price",
+  "NONSTANDARD_CONTRACT_SIZE": "contract_size diverso da quello atteso (possibile contratto rettificato)",
+  "EARLY_CLOSE_EXPIRY": "scadenza PM in un giorno di chiusura anticipata: orario di scadenza da early_close (calendario NYSE)",
+  "EARLY_CLOSE_OBSERVATION": "data di osservazione con chiusura anticipata: orario di rilevazione OptionMetrics non documentato",
+  "OM_IV_MISSING": "impl_volatility di OptionMetrics assente o con valore sentinella (solo confronto, non usata)"
+ },
+ "optionmetrics": {
+  "source": "optionmetrics_ivydb_us",
+  "manual": "IvyDB US Reference Manual v5.0 (rev. 01/12/2021)",
+  "files": {
+   "options": {
+    "name": "option_prices.csv",
+    "sha256": "690be8f001f84a7e7a534175e1b7d08ea4747538a9a9d5ab23537b000d1689b7",
+    "rows": 304
+   },
+   "forward": {
+    "name": "forward_price.csv",
+    "sha256": "d572deaaf3f03c3632ef27a304099ed043fe7a8b46d0d289c19b6820cb6900b7",
+    "rows": 19
+   },
+   "zero": {
+    "name": "zero_curve.csv",
+    "sha256": "ee522f50229b94bcac8216efcf0bd79307edc9e7e109d83bc13a228bf0d49711",
+    "rows": 32
+   }
+  },
+  "column_mapping": {
+   "options": {
+    "secid": "secid",
+    "date": "date",
+    "optionid": "optionid",
+    "symbol": "symbol",
+    "exdate": "exdate",
+    "cp_flag": "cp_flag",
+    "strike_price": "strike_price",
+    "best_bid": "best_bid",
+    "best_offer": "best_offer",
+    "volume": "volume",
+    "open_interest": "open_interest",
+    "impl_volatility": "impl_volatility",
+    "exercise_style": "exercise_style",
+    "index_flag": "index_flag",
+    "am_set_flag": "am_set_flag",
+    "am_settlement": "am_settlement",
+    "forward_price": "forward_price",
+    "contract_size": "contract_size",
+    "expiry_indicator": "expiry_indicator",
+    "div_convention": "div_convention"
+   },
+   "forward": {
+    "secid": "secid",
+    "date": "date",
+    "expiration": "expiration",
+    "amsettlement": "amsettlement",
+    "forwardprice": "forwardprice",
+    "div_convention": "div_convention",
+    "exercise_style": "exercise_style",
+    "am_set_flag": "am_set_flag",
+    "ticker": "ticker",
+    "index_flag": "index_flag"
+   },
+   "zero": {
+    "date": "date",
+    "days": "days",
+    "rate": "rate"
+   }
+  },
+  "optional_columns_absent": {
+   "options": [],
+   "forward": [],
+   "zero": []
+  },
+  "zero_curve": {
+   "rate_unit_declared": "verify",
+   "rate_unit_used": "percent",
+   "rate_unit_evidence": {
+    "median_raw_rate": 4.305,
+    "n_rates": 32,
+    "expected_rate_range_decimal": [
+     0.02,
+     0.07
+    ],
+    "declared": "verify",
+    "percent_reading_ok": true,
+    "decimal_reading_ok": false,
+    "method": "determinata dai dati: unica lettura nell'intervallo atteso",
+    "resolved": "percent"
+   },
+   "n_dates_valid": 4,
+   "n_dates_invalid": 0,
+   "invalid": [],
+   "rate_decimal_min": 0.039,
+   "rate_decimal_max": 0.044000000000000004,
+   "days_min": 1,
+   "days_max": 365
+  },
+  "forward": {
+   "n_rows": 19,
+   "n_keys": 19,
+   "n_rows_unusable_settlement": 0,
+   "n_keys_ambiguous": 0,
+   "report_only_crosstab": {
+    "am_set_flag=0|settlement=PM": 16,
+    "am_set_flag=1|settlement=AM": 3
+   }
+  },
+  "n_quotes": 160,
+  "n_parse_errors": 0,
+  "sample": {
+   "enabled": true,
+   "secids": [
+    108105
+   ],
+   "date_from": "2025-08-01",
+   "date_to": "2025-08-29",
+   "dte_min": 7,
+   "dte_max": 90,
+   "settlement": "PM",
+   "roots": [
+    "SPXW"
+   ]
+  },
+  "sample_exclusions": {
+   "dte_below_min": 16,
+   "settlement_not_PM": 48,
+   "dte_above_max": 32,
+   "date": 32,
+   "secid": 16
+  },
+  "candidates": {
+   "n": 256,
+   "settlement_PM": 208,
+   "symbol_ok": 256,
+   "settlement_AM": 48
+  },
+  "root_settlement_crosstab": {
+   "SPXW|PM|ind=D": 48,
+   "SPXW|PM|ind=W": 32,
+   "SPXW|PM|ind=blank": 80,
+   "SPX|AM|ind=blank": 48,
+   "SPXW|PM|ind=M": 48
+  },
+  "sample_crosstab": {
+   "exercise=european": 160,
+   "index_flag=1": 160,
+   "div_convention=I": 160,
+   "forward=matched": 160
+  },
+  "report_only_crosstab_options": {
+   "am_set_flag=0|settlement=PM": 256,
+   "am_set_flag=1|settlement=AM": 48
+  },
+  "conventions": {
+   "currency": "USD",
+   "strike_divisor": 1000.0,
+   "timezone": "America/New_York",
+   "quote_time": "15:59",
+   "am_expiry_time": "09:30",
+   "pm_expiry_time": "16:00",
+   "early_close": {
+    "2025-07-03": "13:00",
+    "2025-11-28": "13:00",
+    "2025-12-24": "13:00"
+   },
+   "saturday_expiry": "reject",
+   "forward_source": "forward_table",
+   "zero_curve": {
+    "rate_unit": "verify",
+    "expected_rate_range_decimal": [
+     0.02,
+     0.07
+    ],
+    "day_count_basis": 365.0,
+    "interpolation": "linear_rate",
+    "short_end": "flat",
+    "long_end": "forbid",
+    "rate_bounds": [
+     -0.05,
+     0.25
+    ]
+   },
+   "settlement": {
+    "options_fields": [
+     "am_settlement"
+    ],
+    "forward_fields": [
+     "amsettlement"
+    ],
+    "am_codes": [
+     "1"
+    ],
+    "pm_codes": [
+     "0"
+    ],
+    "report_only_fields": [
+     "am_set_flag"
+    ]
+   },
+   "exercise": {
+    "european_codes": [
+     "E"
+    ],
+    "american_codes": [
+     "A"
+    ]
+   }
+  },
+  "semantics_status": "vedi docs/T1_OPTIONMETRICS.md \u00a73: convenzioni verificate (manuale, Cboe) e non verificate",
+  "checks_pre": [
+   {
+    "id": "C1_rate_unit",
+    "description": "unit\u00e0 di rate determinata o confermata contro l'intervallo atteso",
+    "status": "pass",
+    "value": "percent",
+    "threshold": [
+     0.02,
+     0.07
+    ],
+    "source": "manuale p. 23 (tasso continuo; unit\u00e0 non dichiarata)"
+   },
+   {
+    "id": "C2_settlement_codes",
+    "description": "codici AMSettlement delle opzioni candidate solo 0/1 (documentati)",
+    "status": "pass",
+    "value": 0.0,
+    "threshold": 0.0,
+    "source": "manuale p. 20"
+   },
+   {
+    "id": "C3_forward_settlement_codes",
+    "description": "codici AMSettlement della tabella Forward Price solo 0/1",
+    "status": "pass",
+    "value": 0,
+    "threshold": 0,
+    "source": "manuale p. 22"
+   },
+   {
+    "id": "C4_symbol_root",
+    "description": "radice del contratto verificata dal simbolo (data, C/P, strike coerenti)",
+    "status": "pass",
+    "value": 1.0,
+    "threshold": 0.99,
+    "source": "formato del simbolo non documentato: controllo incrociato con exdate/cp_flag/strike_price"
+   },
+   {
+    "id": "C5_cboe_consistency",
+    "description": "SPXW decodificate PM; SPX mensili (indicatore vuoto) decodificate AM",
+    "status": "pass",
+    "value": {
+     "SPXW_as_AM": 0,
+     "SPX_monthly_as_PM": 0
+    },
+    "threshold": 0,
+    "source": "specifiche Cboe SPX/SPXW; manuale p. 20"
+   },
+   {
+    "id": "C6_sample_nonempty",
+    "description": "campione non vuoto",
+    "status": "pass",
+    "value": 160,
+    "threshold": ">0",
+    "source": "configurazione"
+   },
+   {
+    "id": "C7_european",
+    "description": "tutte le opzioni del campione europee (Exercise Style = E)",
+    "status": "pass",
+    "value": 0,
+    "threshold": 0,
+    "source": "manuale p. 17; specifiche Cboe"
+   },
+   {
+    "id": "C8_index_flag",
+    "description": "index_flag = 1 per il sottostante del campione",
+    "status": "pass",
+    "value": 0,
+    "threshold": 0,
+    "source": "manuale p. 6"
+   },
+   {
+    "id": "C9_curve_coverage",
+    "description": "curva zero valida per ogni data del campione e fino a dte_max",
+    "status": "pass",
+    "value": {
+     "dates_without_curve": [],
+     "dates_curve_too_short": []
+    },
+    "threshold": [],
+    "source": "manuale p. 23"
+   },
+   {
+    "id": "C10_forward_match",
+    "description": "quota di opzioni del campione con forward abbinato (chiave completa)",
+    "status": "pass",
+    "value": 1.0,
+    "threshold": 0.95,
+    "source": "manuale p. 22"
+   }
+  ],
+  "controls": {
+   "brent": {
+    "n": 80,
+    "n_not_finite": 0,
+    "max_abs_diff": 1.4710455076283324e-15,
+    "p99_abs_diff": 1.4155343563970746e-15
+   },
+   "thiophene_core": {
+    "n": 80,
+    "n_not_finite": 0,
+    "max_abs_diff": 3.497202527569243e-15,
+    "p99_abs_diff": 3.2751579226442118e-15
+   }
+  },
+  "checks_post": [
+   {
+    "id": "P1_prices_per_unit",
+    "description": "quota di quotazioni selezionate sopra il limite di non arbitraggio (prezzi per contratto o unit\u00e0 errate)",
+    "status": "pass",
+    "value": 0.0,
+    "threshold": 0.005,
+    "source": "manuale p. 35 (mid in Black-Scholes)"
+   },
+   {
+    "id": "P2_sigma_plausible",
+    "description": "mediana di sigma_mid nell'intervallo plausibile",
+    "status": "pass",
+    "value": 0.15792499128613025,
+    "threshold": [
+     0.03,
+     1.5
+    ],
+    "source": "controllo di plausibilit\u00e0"
+   },
+   {
+    "id": "P3_om_iv_agreement",
+    "description": "mediana di |sigma_mid - impl_volatility OM| (convenzioni di T, tasso, forward)",
+    "status": "pass",
+    "value": 2.7755575615628914e-17,
+    "threshold": 0.02,
+    "source": "manuale p. 35 (OM inverte la stessa formula sul mid)"
+   },
+   {
+    "id": "P4_control_brent",
+    "description": "accordo del solver di controllo brent con production (max |diff|)",
+    "status": "pass",
+    "value": 1.4710455076283324e-15,
+    "threshold": 1e-08,
+    "source": "controllo numerico"
+   },
+   {
+    "id": "P4_control_thiophene_core",
+    "description": "accordo del solver di controllo thiophene_core con production (max |diff|)",
+    "status": "pass",
+    "value": 3.497202527569243e-15,
+    "threshold": 1e-08,
+    "source": "controllo numerico"
+   }
+  ]
+ },
+ "parse_errors": [],
+ "outputs": {
+  "t1_iv_optionmetrics.csv": "e05dbd93eb40b8803be27772476ea55dd4f8fcd84d8cb67e85d6747cbc942ad6",
+  "t1_iv_optionmetrics.json": "1a64174ecd419b2b2aa9a93dfe537ddba9ac58be744f45b2f4b91419be4d93f0"
+ }
+}

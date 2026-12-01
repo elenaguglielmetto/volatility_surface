@@ -1,0 +1,10 @@
+# Task 1 - Python dependencies (versions tested on 2026-11-22 with Python 3.14.6)
+numpy==2.4.6
+scipy==1.18.0
+mpmath==1.3.0
+pandas==3.0.3
+pyarrow==23.0.1
+networkx==3.6.1
+pytest==9.0.3
+# Let's Be Rational: C++ sources in third_party/, compiled with `sh t1_lbr/build_r1520.sh` (needs a C++17 compiler)
+# Optional, assistant model backends: Claude Code CLI signed in (`claude auth login`), or `anthropic` + ANTHROPIC_API_KEY
