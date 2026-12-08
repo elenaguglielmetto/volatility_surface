@@ -598,3 +598,61 @@ Paper inviato dal Prof. Tebaldi: F. Le Floc'h, *Faster Monotone Implied Volatili
   - lbr: stesso `FAILED` in `EXTRA-CLY3D-tail` (limite β ≤ DBL_MIN dell'interfaccia) e stesso C2 al 70% su `EXTRA-saturation`;
   - tempi: lbr circa 1 µs (C++), production circa 18 µs (Python): **non confrontabili**.
 
+
+## 40. Task 2: fonti scaricate e lette (2026-12-02)
+
+- **Fonti** (PDF e sorgente LaTeX da arXiv, scaricati dall'assistente su istruzione della studentessa; impronte in `bibliography/t2_checksums_sha256.txt`):
+  - M2023 arXiv:2209.00406v1; MM2023 arXiv:2306.16346v1; M2022 arXiv:2204.00312v1. I PDF coincidono con quelli già nel progetto (stesse impronte).
+  - Aggiunte: GJ2014 arXiv:1204.0646 (il PDF scaricato è la **v4**, 21/3/2013; file rinominato di conseguenza); CRW2020 arXiv:2008.09454v1. Identità controllata dalla pagina abs (titolo) e dall'intestazione del PDF (autori, versione).
+- **Lette**: M2023 §1–4 (definizioni, Remark 2.1, 2.4, Lemma 3.1, 4.1, Prop. 4.2, 5.1); MM2023 §3.1.1, §6.3, §6.4; M2022 §2.1, §5; GJ2014 §1–2 (Lemma 2.1, 2.2), §4 (Def. 4.1, Thm 4.1, 4.2, Example 4.1, 4.2); CRW2020 §2 (eq. (3), (5), Def. 1–2, Prop. 1–2, Table 1).
+- **Non lette** (usate solo come enunciate dalle fonti sopra): Fukasawa 2012, Roper 2010, Corbetta et al. 2019, Cousot 2004/2007, Hendriks–Martini 2019. Il preprint di Roper all'URL della bibliografia di M2023 restituisce HTTP 500.
+- **Controllo delle citazioni**: tutte le 17 frasi citate in `method_specs/T2_COORDINATES_GRID_SPEC.md` trovate nel testo del PDF alla pagina indicata (`t2_grid.assistant.check_citations`). Due pagine corrette durante il controllo (M2023 "Thanks to a result of Fukasawa" è a p. 1; M2022 "the implied volatility on maturities" è a p. 17).
+- **Correzione della literature matrix (non modificata)**: la nota "IM paper uses a 17-point delta grid" è giusta (MM2023 §6.3 p. 26); la stessa matrice non riporta σ_ref = 0.1, né che la spaziatura dei 17 punti non è specificata.
+
+## 41. Task 2: implementazione e validazione sintetica (2026-12-02)
+
+- **Codice**: `t2_grid/` (coordinate, forward, smile, griglia, arbitraggio, pipeline, dati sintetici, CLI, assistente). Il motore T1 non è modificato; il metodo di parità di T1 è riusato invariato (test di identità).
+- **Test**: `t2_grid/tests/test_t2.py`, 33 superati (riferimenti mpmath a 40 cifre, formule chiuse, superfici SSVI esatte). Suite T1 invariata: 2 134 superati, 36 saltati.
+- **Benchmark**: `t2_grid/bench/results/2026-12-02/` (E1–E6, 10 semi, 30.6 s). Risultati e decisioni in `docs/T2_DECISIONS.md` e `docs/T2_REPORT.md`.
+- **Condizioni delle superfici sintetiche**: Thm 4.1 e 4.2 di GJ2014 verificati numericamente sull'intervallo di θ usato (7–90 giorni), non per ogni θ > 0.
+- **Assistente**: corpus T2 (348 passaggi, 312 con pagina per corrispondenza testuale), contesto CAG T2 di 457 421 caratteri; recupero BM25 delle ancore su 16 domande: 56% nei primi 6. Valutazione delle risposte non eseguita.
+- **Dati reali**: non eseguiti dall'assistente (licenza). Comandi in `docs/T2_REAL_DATA_RUNBOOK.md`.
+- **Revisione umana**: non ancora registrata per T2.
+
+## 44. Task 2: confronto empirico tra k e delta (2026-12-03)
+
+- **Codice aggiunto**:
+  - interpolazione in delta (`linear_iv_delta`, `linear_w_delta`; ritorno a k con M2023 Lemma 3.1);
+  - nodi alla delta di mercato (`--coordinate delta_market`);
+  - leave-one-out sulle quotazioni (`pipeline.leave_one_out`);
+  - comando `compare-coordinates`.
+- **Test**: 38 superati (5 nuovi).
+- **Benchmark**: `t2_grid/bench/results/2026-12-03/` (E1–E8, 50 s). Esiti in `docs/T2_DECISIONS.md` T2-D9 e T2-D10.
+- **Dati reali**: `compare-coordinates` da eseguire in locale.
+
+## 46. Task 2: valutazione cieca delle architetture dell'assistente (2026-12-07)
+
+- **Dataset.** `ai_evaluation/t2_eval/build_dataset_t2.py`: 25 domande, ancore verificate sul testo del PDF.
+- **Esecuzione.**
+  - risposte: 8 sottoagenti, cioè 4 architetture × 2 metà, in cartelle isolate; nei log di accesso nessuna lettura fuori dalla cartella;
+  - punteggi: 4 valutatori ciechi, uno per gruppo di domande;
+  - aggregazione: `harness.py analyze`.
+- **Risultati** (`RESULTS.md`, `results.json`):
+
+| Architettura | Primario | IC 95% |
+|---|---|---|
+| direct | 1.000 | — |
+| RAG | 1.000 | — |
+| CAG | 0.992 | [0.976, 1.000] |
+| KAG | 0.958 | [0.900, 1.000] |
+
+  - nessun errore grave; strumento esatto 12/12.
+- **Controllato a mano.**
+  - **Citazioni non trovate dal verificatore automatico.** Quasi tutte erano falsi positivi: testo tra virgolette su più righe, nomi di campi e numeri dello strumento. Dopo il filtro restano:
+    - titoli abbreviati con "…" e una citazione con un taglio "…";
+    - 2 traduzioni messe tra virgolette (RAG);
+    - nessuna citazione inventata.
+  - **Dubbi segnalati dai valutatori sulle risposte di riferimento.**
+    - D13: le formule sono tra p. 16 e p. 17; tutte e due accettabili.
+    - D10: il paper scrive C_0 = F; con la normalizzazione c = C/(DF) il punto corrisponde a D F. È un'imprecisione del paper, non della risposta.
+- **Da verificare dall'autrice.** I punteggi dei valutatori sono in `runs/2026-12-07/SCORES_batch_*.json` e in `SCORING_NOTES_batch_*.md`.

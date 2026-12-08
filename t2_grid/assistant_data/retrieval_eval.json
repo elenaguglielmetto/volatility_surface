@@ -1,0 +1,176 @@
+{
+ "summary": {
+  "questions": 16,
+  "anchors_verified_on_page": 16,
+  "anchors_in_cag": 16,
+  "rag_recall_anchor_at_k": 0.5625,
+  "rag_recall_page_at_k": 0.625,
+  "rag_recall_source_at_k": 0.9375,
+  "k": 6,
+  "cag_chars_t2": 457421,
+  "cag_chars_t1": 135579,
+  "note": "token ~ caratteri/4 (stima grezza, non misurata con il tokenizer del modello)"
+ },
+ "rows": [
+  {
+   "id": "T2Q01",
+   "source": "M2023",
+   "page": 1,
+   "anchor_on_page": true,
+   "anchor_in_cag": true,
+   "rag_hit_any": false,
+   "rag_same_source": true,
+   "rag_same_page": false
+  },
+  {
+   "id": "T2Q02",
+   "source": "M2023",
+   "page": 5,
+   "anchor_on_page": true,
+   "anchor_in_cag": true,
+   "rag_hit_any": true,
+   "rag_same_source": true,
+   "rag_same_page": true
+  },
+  {
+   "id": "T2Q03",
+   "source": "M2023",
+   "page": 7,
+   "anchor_on_page": true,
+   "anchor_in_cag": true,
+   "rag_hit_any": true,
+   "rag_same_source": true,
+   "rag_same_page": true
+  },
+  {
+   "id": "T2Q04",
+   "source": "M2023",
+   "page": 3,
+   "anchor_on_page": true,
+   "anchor_in_cag": true,
+   "rag_hit_any": true,
+   "rag_same_source": true,
+   "rag_same_page": true
+  },
+  {
+   "id": "T2Q05",
+   "source": "MM2023",
+   "page": 5,
+   "anchor_on_page": true,
+   "anchor_in_cag": true,
+   "rag_hit_any": true,
+   "rag_same_source": true,
+   "rag_same_page": true
+  },
+  {
+   "id": "T2Q06",
+   "source": "MM2023",
+   "page": 26,
+   "anchor_on_page": true,
+   "anchor_in_cag": true,
+   "rag_hit_any": false,
+   "rag_same_source": true,
+   "rag_same_page": false
+  },
+  {
+   "id": "T2Q07",
+   "source": "MM2023",
+   "page": 26,
+   "anchor_on_page": true,
+   "anchor_in_cag": true,
+   "rag_hit_any": true,
+   "rag_same_source": true,
+   "rag_same_page": true
+  },
+  {
+   "id": "T2Q08",
+   "source": "MM2023",
+   "page": 26,
+   "anchor_on_page": true,
+   "anchor_in_cag": true,
+   "rag_hit_any": true,
+   "rag_same_source": true,
+   "rag_same_page": true
+  },
+  {
+   "id": "T2Q09",
+   "source": "MM2023",
+   "page": 26,
+   "anchor_on_page": true,
+   "anchor_in_cag": true,
+   "rag_hit_any": true,
+   "rag_same_source": true,
+   "rag_same_page": true
+  },
+  {
+   "id": "T2Q10",
+   "source": "GJ2014",
+   "page": 3,
+   "anchor_on_page": true,
+   "anchor_in_cag": true,
+   "rag_hit_any": false,
+   "rag_same_source": true,
+   "rag_same_page": false
+  },
+  {
+   "id": "T2Q11",
+   "source": "GJ2014",
+   "page": 4,
+   "anchor_on_page": true,
+   "anchor_in_cag": true,
+   "rag_hit_any": false,
+   "rag_same_source": false,
+   "rag_same_page": false
+  },
+  {
+   "id": "T2Q12",
+   "source": "M2022",
+   "page": 17,
+   "anchor_on_page": true,
+   "anchor_in_cag": true,
+   "rag_hit_any": false,
+   "rag_same_source": true,
+   "rag_same_page": true
+  },
+  {
+   "id": "T2Q13",
+   "source": "M2022",
+   "page": 3,
+   "anchor_on_page": true,
+   "anchor_in_cag": true,
+   "rag_hit_any": true,
+   "rag_same_source": true,
+   "rag_same_page": true
+  },
+  {
+   "id": "T2Q14",
+   "source": "CRW2020",
+   "page": 7,
+   "anchor_on_page": true,
+   "anchor_in_cag": true,
+   "rag_hit_any": false,
+   "rag_same_source": true,
+   "rag_same_page": false
+  },
+  {
+   "id": "T2Q15",
+   "source": "CRW2020",
+   "page": 9,
+   "anchor_on_page": true,
+   "anchor_in_cag": true,
+   "rag_hit_any": false,
+   "rag_same_source": true,
+   "rag_same_page": false
+  },
+  {
+   "id": "T2Q16",
+   "source": "CRW2020",
+   "page": 4,
+   "anchor_on_page": true,
+   "anchor_in_cag": true,
+   "rag_hit_any": true,
+   "rag_same_source": true,
+   "rag_same_page": true
+  }
+ ]
+}

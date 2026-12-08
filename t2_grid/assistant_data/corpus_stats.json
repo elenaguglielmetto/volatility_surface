@@ -1,0 +1,39 @@
+{
+ "M2023": {
+  "pdf_sha256": "b84ec94d30b2655df53558a1c20417288c5fb57950e1ae65f75954a58962c1d1",
+  "pages": 20,
+  "tex_sha256": "be2e7359852e5a356e01be2e9c2ddf4cf2d8048a46f9e90495ae980f641b6242",
+  "chunks": 62,
+  "page_matched": 61
+ },
+ "MM2023": {
+  "pdf_sha256": "564b806e4bb42a1465218219d92ad8b4536d9ec497fb25368b4c13f29ee9ccce",
+  "pages": 35,
+  "tex_sha256": "7195d2a68824ee026defdd848f70f4fe911624f06632c2bfed28cfb9bc2b31ad",
+  "chunks": 103,
+  "page_matched": 95
+ },
+ "M2022": {
+  "pdf_sha256": "cfa6175e3913547e8e3e4f32392053a5ddc5a98dcabce8f1f8e3df7634635fd6",
+  "pages": 18,
+  "tex_sha256": "784e0a5877a944a6f5f53c158332816acb0e8193c044ddcf98a117e9bf3c037b",
+  "chunks": 42,
+  "page_matched": 36
+ },
+ "GJ2014": {
+  "pdf_sha256": "d4f938b8b988dbd594160a791df5ef5dd9a1740287f26f6f8034258e3c21c7cc",
+  "pages": 27,
+  "tex_sha256": "cf797a4d14d82783a6cdc874d61a8dfd0591a7366308cd04e6e3a0c54056429f",
+  "chunks": 60,
+  "page_matched": 51
+ },
+ "CRW2020": {
+  "pdf_sha256": "ff06a55bd867136feea9c3dbd73d4d0ed50b21b7a85386e2d4f0269f6fe1423f",
+  "pages": 32,
+  "tex_sha256": "c180c7d589016796c8a3768c4e9361f994001974ec4c3313f02a182f4c9739b1",
+  "chunks": 81,
+  "page_matched": 69
+ },
+ "cag_context_chars": 457421,
+ "cag_context_sha256": "d7e53dd7b2092557ade83a3f6f6d4f5c27a06762b3cacd8fddea50deb75a79c0"
+}

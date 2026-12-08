@@ -1,0 +1,18 @@
+[
+ {"id": "T2Q01", "source": "M2023", "page": 1, "question": "Sotto quale condizione la trasformazione di una smile dallo strike alla delta è ben definita?", "anchor": "Thanks to a result of Fukasawa"},
+ {"id": "T2Q02", "source": "M2023", "page": 5, "question": "Qual è la procedura per trasformare dati quotati in strike in una smile in delta per una scadenza fissata?", "anchor": "For a fixed maturity, the procedure reads"},
+ {"id": "T2Q03", "source": "M2023", "page": 7, "question": "Una smile in delta ottenuta da una smile in strike può essere ritrasformata nella smile originale?", "anchor": "can be re-transformed into the original smile in strike"},
+ {"id": "T2Q04", "source": "M2023", "page": 3, "question": "Quale condizione sulla volatilità implicita equivale alla convessità dei prezzi (assenza di arbitraggio butterfly)?", "anchor": "Such requirement is called the"},
+ {"id": "T2Q05", "source": "MM2023", "page": 5, "question": "Perché per la griglia della superficie si preferisce una griglia in delta rispetto a una in log-moneyness?", "anchor": "the fixed delta grid is generally preferred"},
+ {"id": "T2Q06", "source": "MM2023", "page": 26, "question": "Come vengono stimati forward e fattore di sconto dai prezzi delle opzioni nel lavoro sull'Initial Margin?", "anchor": "use the put-call-parity on mid prices to extrapolate forward and discount factors"},
+ {"id": "T2Q07", "source": "MM2023", "page": 26, "question": "Quanti punti di delta ha la griglia fissa usata da Martini e Mingone e con quale volatilità si calcola la log-moneyness?", "anchor": "delta points from"},
+ {"id": "T2Q08", "source": "MM2023", "page": 26, "question": "Come si interpola la superficie nella direzione del tempo a scadenza?", "anchor": "The interpolation on the time-to-maturity direction is done on"},
+ {"id": "T2Q09", "source": "MM2023", "page": 26, "question": "Qual è lo schema di interpolazione alternativo con spline cubiche monotone sui prezzi normalizzati?", "anchor": "monotonic cubic splines on the log-forward moneyness direction"},
+ {"id": "T2Q10", "source": "GJ2014", "page": 3, "question": "Quando una superficie di varianza totale è libera da arbitraggio di calendario?", "anchor": "If dividends are proportional to the stock price, the volatility surface"},
+ {"id": "T2Q11", "source": "GJ2014", "page": 4, "question": "Qual è la condizione per l'assenza di arbitraggio butterfly su una fetta della superficie (funzione g)?", "anchor": "A slice is free of butterfly arbitrage if and only if"},
+ {"id": "T2Q12", "source": "M2022", "page": 17, "question": "Come si estrapola la superficie eSSVI prima della prima scadenza calibrata?", "anchor": "the implied volatility on maturities"},
+ {"id": "T2Q13", "source": "M2022", "page": 3, "question": "Che cos'è un arbitraggio di calendario?", "anchor": "A Calendar spread arbitrage occurs when there is certainty of not losing"},
+ {"id": "T2Q14", "source": "CRW2020", "page": 7, "question": "Perché nel controllo dell'arbitraggio si aggiunge una call con strike zero per ogni scadenza?", "anchor": "We augment the given price data with the price that corresponds to a call struck at"},
+ {"id": "T2Q15", "source": "CRW2020", "page": 9, "question": "Quali sono i vincoli ridotti di arbitraggio statico su un insieme finito di opzioni?", "anchor": "The reduced set of static arbitrage constraints"},
+ {"id": "T2Q16", "source": "CRW2020", "page": 4, "question": "Qual è il vincolo di arbitraggio statico tra call e put europee?", "anchor": "the static arbitrage constraint between call and put options is the put-call parity"}
+]
