@@ -1,18 +1,27 @@
-# From Option Prices to Volatility Surfaces — Task 1: Implied Volatility Inversion
+# From Option Prices to Volatility Surfaces — Tasks 1 and 2
 
-**Author:** Elena Guglielmetto — internship project at the **Bocconi FinTech Lab** (supervisor: Prof. Tebaldi), November 2026.
-**Engine version:** `t1_system 1.2.0 (2026-11-22)`.
+**Author:** Elena Guglielmetto — internship project at the **Bocconi FinTech Lab** (supervisor: Prof. Tebaldi), November–December 2026.
+**Versions:** engine `t1_system 1.2.0 (2026-11-22)`, unchanged in Task 2; grid `t2_grid 1.0.0 (2026-12-02)`.
 
-This repository contains Task 1 of a project whose goal is to build an implied-volatility surface from raw option prices:
-turning each option price into a Black implied volatility, quickly, to the last attainable digit where possible, and
-never silently wrong. It also contains an **AI assistant** that answers questions about the Task 1 papers, citing page
-and equation, and that calls the numerical engine instead of computing numbers itself.
+This repository contains the first two tasks of a project whose goal is to build an implied-volatility surface from raw
+option prices.
 
-The full write-up is [`docs/T1_REPORT.md`](docs/T1_REPORT.md). This README explains what is in the repository and how to run it.
+- **Task 1: implied volatility inversion.** It turns each option price into a Black implied volatility, quickly, to the
+  last attainable digit where possible, and never silently wrong.
+- **Task 2: coordinates and grid.** It chooses the coordinates in which options are compared and computes the forward
+  from put–call parity. It then moves the volatilities onto a regular grid (maturity × delta points, interpolated in
+  log-moneyness) and checks the grid for static arbitrage. It fits no model and repairs no arbitrage (Tasks 3–5).
+
+It also contains an **AI assistant** that answers questions about the papers of both tasks. The assistant cites page and
+equation, and calls the verified code instead of computing numbers itself.
+
+The full write-ups are [`docs/T1_REPORT.md`](docs/T1_REPORT.md) and [`docs/T2_REPORT.md`](docs/T2_REPORT.md). This README
+explains what is in the repository and how to run it.
 
 > **Data notice.** This repository contains **no WRDS/OptionMetrics data** and no result derived from such data. The
-> market-data pipeline is included as code only; it is tested and demonstrated on **synthetic fixtures** that have the
-> same file layout as the WRDS exports.
+> market-data pipelines are included as code only; they are tested and demonstrated on **synthetic fixtures** that have the
+> same file layout as the WRDS exports. The Task 2 comparisons on market data were run locally by the author; the
+> documents say which commands were used, without their results.
 
 ## How the work was done
 
@@ -22,10 +31,12 @@ The full write-up is [`docs/T1_REPORT.md`](docs/T1_REPORT.md). This README expla
   ([`method_specs/`](method_specs/)).
 - **Implementation with Claude Code.** The code, tests and much of the technical documentation were written with the help
   of Claude Code (Anthropic), under the author's direction. Methodological choices and decisions are recorded in
-  [`docs/T1_DECISIONS.md`](docs/T1_DECISIONS.md).
-- **Verification.** Automated tests (2,132), high-precision numerical references (`mpmath`, 40 digits), a benchmark of
+  [`docs/T1_DECISIONS.md`](docs/T1_DECISIONS.md) and [`docs/T2_DECISIONS.md`](docs/T2_DECISIONS.md).
+- **Verification.** Task 1: automated tests (2,132), high-precision numerical references (`mpmath`, 40 digits), a benchmark of
   77,564 constructed cases, reproduction of the numerical examples published in the papers, and review by the author of
-  the specifications, results and evaluation.
+  the specifications, results and evaluation. Task 2: 39 automated tests against independent references and eight
+  experiments on an arbitrage-free synthetic market (SSVI). Each choice made on theoretical grounds was then compared
+  with its alternatives in practice, first on synthetic data and then locally on the market data.
 - **Language.** The public summary and this README are in English; most technical notes, code comments and the decision
   log were written in Italian during the project and are kept as they are.
 
@@ -42,6 +53,19 @@ The full write-up is [`docs/T1_REPORT.md`](docs/T1_REPORT.md). This README expla
 
 Accuracy criteria (decision ENG-6): **C1** `error ≤ 16·eps·max(1, κ)` with κ the condition number, and **C2** `error ≤ 1e-10`
 in volatility, both against the exact inverse of the double-rounded price computed with 40-digit arithmetic.
+
+### Task 2
+
+| Step | Choice | Source | Code |
+|---|---|---|---|
+| Coordinate | log-forward-moneyness k = ln(K/F) and total variance w = σ²T; delta N(d1) and the delta↔strike inversion with its condition (d1 decreasing) | Mingone (2023) eq. 1, Remark 2.1, Lemma 4.1, Prop. 4.2; Gatheral & Jacquier (2014) Lemma 2.1 | [`t2_grid/coordinates.py`](t2_grid/coordinates.py) |
+| Forward | put–call parity, F = K + (C − P)/D, with bid/ask intervals; six aggregation methods, default `interval_trimmed`; volatilities recomputed with the Task 1 engine | Martini & Mingone (2023) §6.3 | [`t2_grid/forward.py`](t2_grid/forward.py) |
+| One maturity | total variance linear in k, no extrapolation (compared with linear IV, monotone price spline, cubic spline and two delta variants) | Martini & Mingone (2023) | [`t2_grid/smile.py`](t2_grid/smile.py) |
+| Across maturities | total variance linear in time at fixed k; w(0) = 0 before the first maturity; nothing after the last | Martini & Mingone (2023); Mingone (2022); Gatheral & Jacquier (2014) Lemma 2.1 | [`t2_grid/grid.py`](t2_grid/grid.py) |
+| Grid | 17 reference-delta points (0.015–0.985, σ_ref = 0.1) × 7, 14, 30, 45, 60, 90 days | Martini & Mingone (2023) §3.1.1, §6.3 | [`t2_grid/grid.py`](t2_grid/grid.py) |
+| Arbitrage check | complete static-arbitrage test on the grid prices (measured, not repaired) | Cohen, Reisinger & Wang (2020) Prop. 1 | [`t2_grid/arbitrage.py`](t2_grid/arbitrage.py) |
+
+Formulas, pages and quoted sentences: [`method_specs/T2_COORDINATES_GRID_SPEC.md`](method_specs/T2_COORDINATES_GRID_SPEC.md).
 
 ## Repository layout
 
@@ -66,8 +90,13 @@ retrieval/, app/         small modules from the author's earlier assistant proto
 method_specs/            formula-by-formula specifications with page/equation/quote, verification reports, check tool
 research_questions/      open questions (Q-codes) referenced throughout the documentation
 ai_evaluation/           evaluation of the assistant: datasets, protocols, runs, blind scores, results
+t2_grid/                 Task 2: coordinates, forward from parity, smile, grid, arbitrage check, pipeline, CLI
+  bench/                 experiments E1–E8 on the synthetic market and their results (2026-12-02, 2026-12-03)
+  assistant.py, kag.py   Task 2 assistant: corpus, CAG context, RAG search, calculation tool, citation check, KAG graph
+  tests/                 Task 2 tests
 examples/outputs/        outputs of the example commands below (synthetic data only)
-docs/                    report, decisions, market-data and OptionMetrics conventions, assistant architecture choice
+docs/                    reports, decisions, market-data and OptionMetrics conventions, assistant architecture choice,
+                         commands for Task 2 on licensed data (T2_REAL_DATA_RUNBOOK.md)
 bibliography/            SHA-256 checksums of the papers used (to check downloaded copies)
 papers/                  NOT distributed: instructions to download the papers the assistant needs
 VERIFICATION_LOG.md      dated log of every source check, verification and test run
@@ -133,6 +162,16 @@ papers (assistant), run the OptionMetrics pipeline on files you are licensed to 
 
 On macOS, `Start_T1_UI.command` does the same with a double click (it uses `python3`, or `$PYTHON` if set).
 
+**Task 2 on synthetic data.** Build the grid from the synthetic Task 1 output above, with the forward from parity (the
+default). It prints only aggregates; the output is in `examples/outputs/t2_grid_spx_aug2025_synthetic/`:
+
+```bash
+.venv/bin/python -m t2_grid grid --results examples/outputs/spx_aug2025_synthetic --out examples/outputs/t2_grid_spx_aug2025_synthetic
+```
+
+`--forward given` uses the OptionMetrics forward instead, and `--coordinate k|delta_market` changes the grid points.
+`python -m t2_grid synthetic --out <dir>` runs the whole chain on an SSVI market with known truth.
+
 ## Tests and benchmark
 
 ```bash
@@ -142,6 +181,18 @@ On macOS, `Start_T1_UI.command` does the same with a double click (it uses `pyth
 Result after installing the requirements and compiling Jäckel's code: **2,117 passed, 51 skipped**. 36 skips are price grid
 points below the useful double range; 15 are assistant tests that need the paper-derived data (see the assistant section).
 With the papers in place and the data built: **2,132 passed, 36 skipped**.
+
+Whole repository (Tasks 1 and 2, from the repository folder):
+
+```bash
+.venv/bin/python -m pytest -q -p no:cacheprovider
+```
+
+The result depends on whether the papers are present:
+- **without the papers:** 2,153 passed, 54 skipped;
+- **with the papers and the assistant data built:** 2,170 passed, 37 skipped.
+
+The Task 2 tests alone (`t2_grid/tests`) give 37 passed and 2 skipped without the papers, and all 39 passed with them.
 
 Benchmark (77,564 constructed cases: the paper's grids from LF2026 App. A.1, one of them, Corners, only partially, plus
 stress tests; about 1 minute):
@@ -153,6 +204,13 @@ stress tests; about 1 minute):
 The committed results are in [`t1_system/bench/results/2026-11-22/`](t1_system/bench/results/2026-11-22/) (`BENCH_REPORT.md`,
 `summary.json`, `cases.parquet`). Re-running the benchmark from this folder reproduced the same C1, C2 and maximum-ulp
 figures for all 84 dataset × solver rows. `--quick` runs a 10% sample in about 12 seconds.
+
+Task 2 experiments E1–E8 (forward methods, smile and time interpolation, grid coverage, full chain, effect of the forward, k
+against delta); committed results in [`t2_grid/bench/results/2026-12-03/`](t2_grid/bench/results/2026-12-03/):
+
+```bash
+.venv/bin/python -m t2_grid.bench.run_bench --out bench_results/t2
+```
 
 Other reproducible checks:
 
@@ -184,6 +242,11 @@ Run on synthetic fixtures (same columns as the WRDS exports; no real data):
 With your own licensed exports: `t1.py optionmetrics --options option_prices.csv --forward forward_price.csv --zero zero_curve.csv --config t1_system/configs/spx_aug2025_research.toml --out <dir>`.
 The command prints only aggregate statistics; keep the output folder outside the repository (`.gitignore` also excludes common data formats).
 
+**Task 2 on licensed data.** These commands read the Task 1 output folder in read-only mode and print only aggregates; see [`docs/T2_REAL_DATA_RUNBOOK.md`](docs/T2_REAL_DATA_RUNBOOK.md):
+- `python -m t2_grid forward-compare`: the forward from parity against the OptionMetrics forward;
+- `python -m t2_grid grid`: the grid;
+- `python -m t2_grid compare-coordinates`: k against delta.
+
 ## AI assistant
 
 Architecture ([`docs/T1_AI_ARCHITECTURE.md`](docs/T1_AI_ARCHITECTURE.md), code in [`t1_system/assistant/`](t1_system/assistant/)):
@@ -200,6 +263,27 @@ Primary scores: direct 0.977, CAG 0.956, RAG 0.936, KAG 0.873 (`ai_evaluation/ar
 the default: closest to the direct agent with about 25% fewer tokens; with 27 questions CAG, RAG and direct cannot be
 separated statistically.
 
+**Task 2.** The assistant was extended to the five Task 2 papers ([`t2_grid/assistant.py`](t2_grid/assistant.py), [`t2_grid/kag.py`](t2_grid/kag.py)):
+- a corpus of 348 page-tagged passages;
+- a fixed CAG context of 457,421 characters;
+- a knowledge graph;
+- the calculation tool `t2_coordinates_grid` (coordinates, strike from delta, forward from parity, grid point).
+
+It was evaluated with the same blind protocol on 25 questions (results in [`ai_evaluation/t2_eval/RESULTS.md`](ai_evaluation/t2_eval/RESULTS.md)):
+
+| Architecture | Primary score |
+|---|---|
+| direct | 1.000 |
+| RAG | 1.000 |
+| CAG | 0.992 |
+| KAG | 0.958 |
+
+There were no serious errors and every tool result was correct. The architectures cannot be separated (ceiling effect). RAG is the Task 2 default because it uses 38% fewer tokens than CAG (decision T2-D8).
+
+```bash
+.venv/bin/python -m t2_grid.assistant ask "calendar spread arbitrage total variance"   # offline: passages and citations, needs the papers
+```
+
 **What is needed to use it.**
 
 1. **The papers.** The assistant's corpus, CAG context and graph are built from the full text of the papers, which is not
@@ -208,6 +292,8 @@ separated statistically.
 
    ```bash
    .venv/bin/python t1.py build
+   .venv/bin/python -m t2_grid.assistant build
+   .venv/bin/python -m t2_grid.kag build
    ```
 
    On the author's machine the rebuilt corpus and CAG context are byte-identical to those used in the evaluation; the
@@ -242,6 +328,12 @@ separated statistically.
 - Paper PDF text extraction (assistant build, citation checks, specification checks) uses macOS PDFKit; the solver,
   benchmark, pipeline and UI are plain Python plus one C++ library. Windows has not been tested.
 - Timings are Python timings on one machine and are not comparable with the paper's Java latencies.
+- **Task 2.** Why the OptionMetrics forward (a model forward from the closing index level, rates and projected dividends,
+  IvyDB manual p. 22) differs from the forward implied by option prices is not established; telling the causes apart
+  needs the index level at 15:59 (Q27).
+  - No interpolation guarantees the absence of butterfly arbitrage. The grid reports arbitrage; repairing it is Task 5.
+  - σ_ref = 0.1 and the equal spacing of the 17 delta points are choices (Q25).
+  - The assistant evaluation reached a ceiling; harder questions are needed.
 
 ## References
 
@@ -251,6 +343,11 @@ separated statistically.
 - Le Floc'h, F. (2016). *Fast and Accurate Analytic Basis Point Volatility*. SSRN 2420757, v3.1. https://ssrn.com/abstract=2420757
 - Brent, R. P. (1973). *Algorithms for Minimization without Derivatives*. Prentice-Hall.
 - Virtanen, P. et al. (2020). SciPy 1.0: fundamental algorithms for scientific computing in Python. *Nature Methods* 17, 261–272. https://doi.org/10.1038/s41592-019-0686-2
+- Mingone, A. (2023). Smiles in delta. *Quantitative Finance* 23(12), 1713–1728. arXiv:2209.00406, v1.
+- Martini, C. and Mingone, A. (2023). *A closed form model-free approximation for the Initial Margin of option portfolios*. arXiv:2306.16346, v1.
+- Mingone, A. (2022). No arbitrage global parametrization for the eSSVI volatility surface. *Quantitative Finance* 22(12), 2205–2217. arXiv:2204.00312, v1.
+- Gatheral, J. and Jacquier, A. (2014). Arbitrage-free SVI volatility surfaces. *Quantitative Finance* 14(1), 59–71. arXiv:1204.0646, v4.
+- Cohen, S. N., Reisinger, C. and Wang, S. (2020). Detecting and repairing arbitrage in traded option prices. *Applied Mathematical Finance* 27(5), 345–373. arXiv:2008.09454, v1.
 - OptionMetrics (2021). *IvyDB US File and Data Reference Manual*, version 5.0.
 
 ## Licence

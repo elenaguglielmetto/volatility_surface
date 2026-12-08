@@ -51,3 +51,13 @@
 | Q16 | Le versioni journal differiscono dai preprint arXiv letti (numerazione, risultati)? | OPEN |
 | Q17 | MM2023_SSVIRefined (JCF) coincide con §6 di MM2021_SubSVI? Serve accesso al testo. | OPEN |
 | Q18 | Il white paper Zeliade sul backtesting ES va considerato tra le pubblicazioni Mingone? | OPEN |
+
+## Task 2 (aggiunte il 2026-12-02)
+
+| ID | Domanda | Stato |
+|---|---|---|
+| Q23 | Sui dati SPXW reali, quale metodo di parità è più coerente con i prezzi bid/ask, e quanto differisce dal forward OptionMetrics per fascia di scadenza? (`python -m t2_grid forward-compare`) | ANSWERED 2026-12-03 in locale sui dati in licenza (`forward-compare`); risultati non inclusi in questa versione |
+| Q24 | Il forward da usare in T3/T4 è quello OptionMetrics o quello dalla parità (con IV ricalcolate)? | ANSWERED 2026-12-03: forward dalla parità con IV ricalcolate (T2-D3) |
+| Q25 | σ_ref = 0.1 e la spaziatura uniforme dei 17 punti di delta (MM2023) vanno bene per SPX a 7–90 giorni, o servono nodi diversi? | OPEN |
+| Q26 | Per T2 l'assistente deve restare CAG (contesto 3.4× quello di T1) o passare a RAG con un recupero migliore del BM25? Serve una valutazione delle risposte come in T1. | RISPOSTA PARZIALE (2026-12-07): valutazione cieca su 25 domande, architetture non separabili (effetto tetto); RAG scelto per costo (T2-D8). Servono domande più difficili. |
+| Q27 | Perché il forward OptionMetrics differisce da quello implicito nei prezzi delle opzioni: livello di chiusura del sottostante contro 15:59, o dividendi previsti? Servirebbe il livello dell'indice alle 15:59. | OPEN |

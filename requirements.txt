@@ -1,4 +1,4 @@
-# Task 1 - Python dependencies (versions tested on 2026-11-22 with Python 3.14.6)
+# Tasks 1 and 2 - Python dependencies (versions tested on 2026-11-22 with Python 3.14.6)
 numpy==2.4.6
 scipy==1.18.0
 mpmath==1.3.0
