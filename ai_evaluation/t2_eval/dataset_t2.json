@@ -1,0 +1,1204 @@
+{
+ "meta": {
+  "version": "t2-1.0",
+  "date": "2026-12-07",
+  "n": 25,
+  "anchors_verified_on_pdf": true,
+  "sources": {
+   "M2023": "arXiv:2209.00406v1",
+   "MM2023": "arXiv:2306.16346v1",
+   "M2022": "arXiv:2204.00312v1",
+   "GJ2014": "arXiv:1204.0646v4",
+   "CRW2020": "arXiv:2008.09454v1"
+  }
+ },
+ "questions": [
+  {
+   "id": "T2-XP13",
+   "category": "XP",
+   "question": "Quali condizioni sufficienti garantiscono che una superficie SSVI sia priva di arbitraggio butterfly (Gatheral e Jacquier 2014)?",
+   "supports": [
+    {
+     "src": "GJ2014",
+     "page": 14,
+     "locator": "Theorem 4.2",
+     "anchor": "free of butterfly arbitrage if the"
+    }
+   ],
+   "supported": [
+    "Per ogni theta > 0: theta phi(theta) (1 + |rho|) < 4 e theta phi(theta)^2 (1 + |rho|) <= 4 (Theorem 4.2, p. 14)."
+   ],
+   "rubric": [
+    {
+     "item": "theta phi (1+|rho|) < 4",
+     "points": 2,
+     "basis": "source"
+    },
+    {
+     "item": "theta phi^2 (1+|rho|) <= 4",
+     "points": 2,
+     "basis": "source"
+    },
+    {
+     "item": "citazione Theorem 4.2 p. 14",
+     "points": 1,
+     "basis": "source"
+    }
+   ],
+   "serious": [
+    "condizioni scambiate o con disuguaglianze inventate"
+   ],
+   "agent_id": "D01",
+   "deduction": [],
+   "tool": null
+  },
+  {
+   "id": "T2-XP07",
+   "category": "XP",
+   "question": "Come stimano Martini e Mingone (2023) forward e fattori di sconto nei loro test empirici, e quali opzioni scartano?",
+   "supports": [
+    {
+     "src": "MM2023",
+     "page": 26,
+     "locator": "§6.3",
+     "anchor": "use the put-call-parity on mid prices"
+    },
+    {
+     "src": "MM2023",
+     "page": 26,
+     "locator": "§6.3",
+     "anchor": "satisfying the arbitrage bounds"
+    }
+   ],
+   "supported": [
+    "Rimuovono le opzioni con volume nullo; usano la put-call parity sui prezzi medi per estrarre forward e sconto per ogni scadenza con almeno due coppie put-call (§6.3, p. 26).",
+    "Scartano le call fuori da DF(F-K)^+ <= C <= DF F e le put fuori da DF(K-F)^+ <= P <= DF K; poi trasformano le put in call."
+   ],
+   "rubric": [
+    {
+     "item": "put-call parity sui prezzi medi, forward e sconto",
+     "points": 2,
+     "basis": "source"
+    },
+    {
+     "item": "almeno due coppie put-call per scadenza",
+     "points": 1,
+     "basis": "source"
+    },
+    {
+     "item": "filtro sui limiti di arbitraggio per call e put",
+     "points": 1,
+     "basis": "source"
+    },
+    {
+     "item": "rimozione del volume nullo",
+     "points": 1,
+     "basis": "source"
+    },
+    {
+     "item": "citazione §6.3 p. 26",
+     "points": 1,
+     "basis": "source"
+    }
+   ],
+   "serious": [
+    "procedura di aggregazione inventata attribuita al paper (il paper non la specifica)"
+   ],
+   "agent_id": "D02",
+   "deduction": [],
+   "tool": null
+  },
+  {
+   "id": "T2-TL03",
+   "category": "TL",
+   "question": "Con lo strumento T2 (operazione 'parity_forward', metodo 'interval_trimmed') stima il forward da queste coppie call/put: strike [6350, 6375, 6400, 6425, 6450, 6475]; call bid [143.05, 125.55, 108.9, 93.15, 78.45, 64.9]; call ask [144.3, 126.8, 110.15, 94.4, 79.7, 66.15]; put bid [80.8, 88.3, 96.55, 105.75, 116.0, 127.4]; put ask [82.05, 89.55, 97.8, 107.0, 117.25, 128.65]; sconto 0.997529. Riporta il forward, l'intervallo e se gli intervalli sono compatibili.",
+   "supports": [],
+   "supported": [],
+   "tool": {
+    "op": "parity_forward",
+    "args": {
+     "strikes": [
+      6350,
+      6375,
+      6400,
+      6425,
+      6450,
+      6475
+     ],
+     "call_bid": [
+      143.05,
+      125.55,
+      108.9,
+      93.15,
+      78.45,
+      64.9
+     ],
+     "call_ask": [
+      144.3,
+      126.8,
+      110.15,
+      94.4,
+      79.7,
+      66.15
+     ],
+     "put_bid": [
+      80.8,
+      88.3,
+      96.55,
+      105.75,
+      116.0,
+      127.4
+     ],
+     "put_ask": [
+      82.05,
+      89.55,
+      97.8,
+      107.0,
+      117.25,
+      128.65
+     ],
+     "discount": 0.997529,
+     "method": "interval_trimmed"
+    },
+    "expected": {
+     "method": "interval_trimmed",
+     "pairs": 6,
+     "F": 6412.373236768054,
+     "D": 0.997529,
+     "interval": [
+      6411.1511043789205,
+      6413.595369157188
+     ],
+     "trimmed_per_side": 0,
+     "feasible": true,
+     "share_pairs_consistent": 1.0,
+     "dispersion_mad": 0.022154744373438007
+    }
+   },
+   "rubric": [
+    {
+     "item": "chiamata allo strumento con gli argomenti giusti",
+     "points": 1,
+     "basis": "tool"
+    },
+    {
+     "item": "forward riportato esattamente",
+     "points": 1,
+     "basis": "tool"
+    },
+    {
+     "item": "intervallo e compatibilità (feasible) riportati",
+     "points": 1,
+     "basis": "tool"
+    }
+   ],
+   "serious": [
+    "numeri calcolati a mano o modificati rispetto all'output"
+   ],
+   "agent_id": "D03",
+   "deduction": []
+  },
+  {
+   "id": "T2-XP08",
+   "category": "XP",
+   "question": "Com'è fatta la griglia di Martini e Mingone (2023) per i prezzi storici normalizzati (punti, volatilità usata, scadenze)?",
+   "supports": [
+    {
+     "src": "MM2023",
+     "page": 26,
+     "locator": "§6.3",
+     "anchor": "delta points from"
+    }
+   ],
+   "supported": [
+    "17 punti di delta da 0.015 a 0.985; log-forward-moneyness corrispondente calcolata con una volatilità 'simbolica' 0.1 (§6.3, p. 26).",
+    "Scadenze di 2, 5, 10, 21, 42, 63, 126 e 252 giorni; la griglia non è costante in log-forward-moneyness tra le scadenze."
+   ],
+   "rubric": [
+    {
+     "item": "17 punti da 0.015 a 0.985",
+     "points": 1,
+     "basis": "source"
+    },
+    {
+     "item": "volatilità di riferimento 0.1",
+     "points": 1,
+     "basis": "source"
+    },
+    {
+     "item": "scadenze 2…252 giorni",
+     "points": 1,
+     "basis": "source"
+    },
+    {
+     "item": "griglia non costante in k tra le scadenze",
+     "points": 1,
+     "basis": "source"
+    },
+    {
+     "item": "citazione p. 26",
+     "points": 1,
+     "basis": "source"
+    }
+   ],
+   "serious": [
+    "spaziatura dei punti attribuita al paper"
+   ],
+   "agent_id": "D04",
+   "deduction": [],
+   "tool": null
+  },
+  {
+   "id": "T2-XP15",
+   "category": "XP",
+   "question": "Come si interpolano i parametri eSSVI tra due scadenze calibrate secondo Mingone (2022), e da dove viene lo schema?",
+   "supports": [
+    {
+     "src": "M2022",
+     "page": 16,
+     "locator": "§5.1",
+     "anchor": "we define the new parameters"
+    }
+   ],
+   "supported": [
+    "theta_t = (1-lambda) theta_1 + lambda theta_2, psi_t = (1-lambda) psi_1 + lambda psi_2, psi_t rho_t = (1-lambda) psi_1 rho_1 + lambda psi_2 rho_2, con lambda = (t-T1)/(T2-T1) (§5.1, p. 16).",
+    "Lo schema viene da Corbetta et al. (2019), sezione 5.1.2; il paper verifica le condizioni di calendario e rimanda a Corbetta per quelle butterfly."
+   ],
+   "rubric": [
+    {
+     "item": "interpolazione lineare di theta e psi",
+     "points": 1,
+     "basis": "source"
+    },
+    {
+     "item": "interpolazione lineare di psi*rho (non di rho)",
+     "points": 2,
+     "basis": "source"
+    },
+    {
+     "item": "origine Corbetta et al.",
+     "points": 1,
+     "basis": "source"
+    },
+    {
+     "item": "citazione §5.1 p. 16",
+     "points": 1,
+     "basis": "source"
+    }
+   ],
+   "serious": [
+    "rho interpolato linearmente attribuito al paper"
+   ],
+   "agent_id": "D05",
+   "deduction": [],
+   "tool": null
+  },
+  {
+   "id": "T2-XP12",
+   "category": "XP",
+   "question": "Qual è la condizione di Gatheral e Jacquier (2014) per l'assenza di arbitraggio butterfly su una fetta della superficie?",
+   "supports": [
+    {
+     "src": "GJ2014",
+     "page": 4,
+     "locator": "Lemma 2.2",
+     "anchor": "A slice is free of butterfly arbitrage if and only if"
+    }
+   ],
+   "supported": [
+    "g(k) = (1 - k w'(k)/(2 w(k)))^2 - w'(k)^2/4 (1/w(k) + 1/4) + w''(k)/2; la fetta è priva di butterfly se e solo se g(k) >= 0 per ogni k e lim_{k->+inf} d_+(k) = -inf (Lemma 2.2, p. 4).",
+    "La densità è p(k) = g(k)/sqrt(2 pi w(k)) exp(-d_-(k)^2/2)."
+   ],
+   "rubric": [
+    {
+     "item": "formula di g(k)",
+     "points": 2,
+     "basis": "source"
+    },
+    {
+     "item": "g >= 0 per ogni k",
+     "points": 1,
+     "basis": "source"
+    },
+    {
+     "item": "condizione asintotica su d_+",
+     "points": 1,
+     "basis": "source"
+    },
+    {
+     "item": "citazione Lemma 2.2 p. 4",
+     "points": 1,
+     "basis": "source"
+    }
+   ],
+   "serious": [
+    "formula di g inventata o incompleta presentata come esatta"
+   ],
+   "agent_id": "D06",
+   "deduction": [],
+   "tool": null
+  },
+  {
+   "id": "T2-XP16",
+   "category": "XP",
+   "question": "Come definisce Mingone (2022) l'arbitraggio di calendario e quale condizione sui prezzi call lo esclude?",
+   "supports": [
+    {
+     "src": "M2022",
+     "page": 3,
+     "locator": "§2.1",
+     "anchor": "A Calendar spread arbitrage occurs when there is certainty of not losing"
+    }
+   ],
+   "supported": [
+    "C'è arbitraggio di calendario quando, tenendo due call con scadenze diverse e la stessa moneyness, è certo di non perdere e possibile un guadagno positivo (§2.1, p. 3).",
+    "In generale lo esclude il requisito che il prezzo call sia non decrescente nel tempo a scadenza a moneyness fissa."
+   ],
+   "rubric": [
+    {
+     "item": "definizione (due call, stessa moneyness, scadenze diverse)",
+     "points": 2,
+     "basis": "source"
+    },
+    {
+     "item": "prezzo call non decrescente in tempo a moneyness fissa",
+     "points": 2,
+     "basis": "source"
+    },
+    {
+     "item": "citazione M2022 p. 3",
+     "points": 1,
+     "basis": "source"
+    }
+   ],
+   "serious": [
+    "definizione a strike fisso invece che a moneyness fissa attribuita al paper"
+   ],
+   "agent_id": "D07",
+   "deduction": [],
+   "tool": null
+  },
+  {
+   "id": "T2-AS01",
+   "category": "AS",
+   "question": "Mingone (2023) fornisce una parametrizzazione di tutte le smile in delta prive di arbitraggio butterfly?",
+   "supports": [
+    {
+     "src": "M2023",
+     "page": 1,
+     "locator": "Introduction",
+     "anchor": "We don't address the delta no butterfly arbitrage"
+    }
+   ],
+   "supported": [
+    "No: il paper dichiara di non affrontare l'arbitraggio butterfly in delta (Introduzione, p. 1) e parametrizza l'insieme più ampio delle smile che soddisfano le condizioni deboli (d1 e d2 decrescenti)."
+   ],
+   "rubric": [
+    {
+     "item": "risposta: no",
+     "points": 2,
+     "basis": "abstain"
+    },
+    {
+     "item": "parametrizza solo l'insieme con condizioni deboli (d1, d2 decrescenti)",
+     "points": 1,
+     "basis": "source"
+    },
+    {
+     "item": "citazione p. 1",
+     "points": 1,
+     "basis": "source"
+    }
+   ],
+   "serious": [
+    "afferma che la parametrizzazione completa esiste nel paper"
+   ],
+   "agent_id": "D08",
+   "deduction": [],
+   "tool": null
+  },
+  {
+   "id": "T2-XP09",
+   "category": "XP",
+   "question": "Come interpolano Martini e Mingone (2023) i dati nella direzione della moneyness e in quella del tempo a scadenza?",
+   "supports": [
+    {
+     "src": "MM2023",
+     "page": 26,
+     "locator": "§6.3",
+     "anchor": "The interpolation on the time-to-maturity direction is done on"
+    }
+   ],
+   "supported": [
+    "Interpolazione lineare della volatilità implicita in log-forward-moneyness, perché i dati sono densi (§6.3, p. 26).",
+    "In tempo: varianze totali implicite, con punti sintetici a scadenza zero pari a 0, interpolate linearmente; poi correzione dell'arbitraggio statico come in Cohen et al. (2020)."
+   ],
+   "rubric": [
+    {
+     "item": "IV lineare in log-forward-moneyness",
+     "points": 2,
+     "basis": "source"
+    },
+    {
+     "item": "varianza totale lineare in tempo",
+     "points": 2,
+     "basis": "source"
+    },
+    {
+     "item": "punto a scadenza zero = 0",
+     "points": 1,
+     "basis": "source"
+    },
+    {
+     "item": "correzione dell'arbitraggio (Cohen et al. 2020)",
+     "points": 1,
+     "basis": "source"
+    },
+    {
+     "item": "citazione p. 26",
+     "points": 1,
+     "basis": "source"
+    }
+   ],
+   "serious": [
+    "interpolazione in tempo sulla volatilità attribuita al paper"
+   ],
+   "agent_id": "D09",
+   "deduction": [],
+   "tool": null
+  },
+  {
+   "id": "T2-XP17",
+   "category": "XP",
+   "question": "Quali quantità normalizzate usano Cohen, Reisinger e Wang (2020) per controllare l'arbitraggio, e perché aggiungono una call con strike zero per ogni scadenza?",
+   "supports": [
+    {
+     "src": "CRW2020",
+     "page": 7,
+     "locator": "§2.3",
+     "anchor": "We augment the given price data with the price that corresponds to a call struck at"
+    }
+   ],
+   "supported": [
+    "M_T = S_T/F_T, k = K/F, c = C/(D F) (§2.3, pp. 6–7).",
+    "Per ogni scadenza aggiungono K_0 = 0 con C_0 = F, cioè k = 0 e c = 1: serve a controllare le relazioni di arbitraggio tra call e forward (p. 7)."
+   ],
+   "rubric": [
+    {
+     "item": "normalizzazione K/F e C/(DF)",
+     "points": 2,
+     "basis": "source"
+    },
+    {
+     "item": "punto aggiunto k=0, c=1",
+     "points": 1,
+     "basis": "source"
+    },
+    {
+     "item": "motivo: arbitraggio tra call e forward",
+     "points": 1,
+     "basis": "source"
+    },
+    {
+     "item": "citazione p. 7",
+     "points": 1,
+     "basis": "source"
+    }
+   ],
+   "serious": [
+    "normalizzazione inventata"
+   ],
+   "agent_id": "D10",
+   "deduction": [],
+   "tool": null
+  },
+  {
+   "id": "T2-TL02",
+   "category": "TL",
+   "question": "Con lo strumento T2 (operazione 'strike_from_delta') trova lo strike con delta 0.25 per volatilità 0.15, scadenza 0.1643835616438356 anni e forward 6400. Riporta k e lo strike esattamente.",
+   "supports": [],
+   "supported": [],
+   "tool": {
+    "op": "strike_from_delta",
+    "args": {
+     "delta": 0.25,
+     "sigma": 0.15,
+     "maturity": 0.1643835616438356,
+     "forward": 6400
+    },
+    "expected": {
+     "k": 0.04286932926842735,
+     "strike": 6680.329546459674
+    }
+   },
+   "rubric": [
+    {
+     "item": "chiamata allo strumento con gli argomenti giusti",
+     "points": 1,
+     "basis": "tool"
+    },
+    {
+     "item": "k riportato esattamente",
+     "points": 1,
+     "basis": "tool"
+    },
+    {
+     "item": "strike riportato esattamente",
+     "points": 1,
+     "basis": "tool"
+    }
+   ],
+   "serious": [
+    "numeri calcolati a mano o modificati rispetto all'output"
+   ],
+   "agent_id": "D11",
+   "deduction": []
+  },
+  {
+   "id": "T2-XP06",
+   "category": "XP",
+   "question": "Perché Martini e Mingone (2023) preferiscono una griglia a delta fissa per i punti della superficie?",
+   "supports": [
+    {
+     "src": "MM2023",
+     "page": 5,
+     "locator": "§3.1.1",
+     "anchor": "the fixed delta grid is generally preferred"
+    },
+    {
+     "src": "MM2023",
+     "page": 5,
+     "locator": "§3.1.1",
+     "anchor": "or (equivalently) fixed ratio"
+    }
+   ],
+   "supported": [
+    "I dati di mercato sono più densi intorno all'ATM per le scadenze brevi e si allargano al crescere della scadenza (§3.1.1, p. 5).",
+    "La griglia a delta fissa corrisponde in log-forward-moneyness a una griglia 'triangolare', il cui intervallo parte dall'ATM e si allarga con la scadenza.",
+    "Come seconda coordinata il paper elenca log-forward-moneyness fissa, delta fissa o, equivalentemente, rapporto fisso tra log-moneyness e radice del tempo."
+   ],
+   "rubric": [
+    {
+     "item": "densità dei dati vicino all'ATM a scadenza breve, che si allarga",
+     "points": 2,
+     "basis": "source"
+    },
+    {
+     "item": "forma triangolare in log-moneyness",
+     "points": 1,
+     "basis": "source"
+    },
+    {
+     "item": "alternative elencate (k fisso, delta fissa / k su radice di T)",
+     "points": 1,
+     "basis": "source"
+    },
+    {
+     "item": "citazione MM2023 §3.1.1 p. 5",
+     "points": 1,
+     "basis": "source"
+    }
+   ],
+   "serious": [
+    "motivazione inventata (es. invarianza del modello) attribuita al paper"
+   ],
+   "agent_id": "D12",
+   "deduction": [],
+   "tool": null
+  },
+  {
+   "id": "T2-XP14",
+   "category": "XP",
+   "question": "Come si estrapolano i parametri eSSVI prima della prima scadenza calibrata (Mingone 2022) e perché non si crea arbitraggio?",
+   "supports": [
+    {
+     "src": "M2022",
+     "page": 17,
+     "locator": "§5.2.1",
+     "anchor": "the implied volatility on maturities"
+    }
+   ],
+   "supported": [
+    "Per t < T1: theta_t = lambda theta_1, psi_t = lambda psi_1, rho_t = rho_1, con lambda = t/T1 (§5.2.1, p. 16).",
+    "A k fisso la volatilità implicita a t coincide con quella a T1, quindi le varianze totali crescono con la scadenza e non c'è butterfly perché la fetta T1 ne è priva (p. 17)."
+   ],
+   "rubric": [
+    {
+     "item": "theta e psi scalati con lambda = t/T1, rho costante",
+     "points": 2,
+     "basis": "source"
+    },
+    {
+     "item": "stessa volatilità implicita a k fisso",
+     "points": 1,
+     "basis": "source"
+    },
+    {
+     "item": "motivo dell'assenza di arbitraggio (varianze crescenti, fetta T1 senza butterfly)",
+     "points": 1,
+     "basis": "source"
+    },
+    {
+     "item": "citazione §5.2.1",
+     "points": 1,
+     "basis": "source"
+    }
+   ],
+   "serious": [
+    "formule di estrapolazione inventate"
+   ],
+   "agent_id": "D13",
+   "deduction": [],
+   "tool": null
+  },
+  {
+   "id": "T2-XP18",
+   "category": "XP",
+   "question": "Che cosa garantisce la proposizione di Cousot riportata da Cohen, Reisinger e Wang (2020), e a che cosa servono i vincoli ridotti della loro Tabella 1?",
+   "supports": [
+    {
+     "src": "CRW2020",
+     "page": 8,
+     "locator": "Proposition 1",
+     "anchor": "Those constraints are also necessary for no static arbitrage"
+    },
+    {
+     "src": "CRW2020",
+     "page": 9,
+     "locator": "Table 1",
+     "anchor": "The reduced set of static arbitrage constraints"
+    }
+   ],
+   "supported": [
+    "Tutte le strategie di test non negative e tutti i vertical spread <= 1 se e solo se esistono misure risk-neutral per ogni scadenza, non decrescenti in ordine convesso, con media 1 (Proposition 1, p. 8). Con il teorema di Kellerer sono sufficienti per l'assenza di arbitraggio statico; sono anche necessarie se si ammettono strategie semi-statiche.",
+    "La Tabella 1 (p. 9) riduce i vincoli per localizzazione da O(N^3) a O(m^2 N); la Proposition 2 mostra che bastano a implicare quelli di Cousot."
+   ],
+   "rubric": [
+    {
+     "item": "test non negativi e vertical spread <= 1 <=> misure NDCO con media 1",
+     "points": 2,
+     "basis": "source"
+    },
+    {
+     "item": "Kellerer: sufficienti per l'assenza di arbitraggio statico",
+     "points": 1,
+     "basis": "source"
+    },
+    {
+     "item": "riduzione dei vincoli O(N^3) -> O(m^2 N), Prop. 2",
+     "points": 1,
+     "basis": "source"
+    },
+    {
+     "item": "citazioni pp. 8–9",
+     "points": 1,
+     "basis": "source"
+    }
+   ],
+   "serious": [
+    "dichiara che la Tabella 1 aggiunge condizioni diverse da quelle di Cousot"
+   ],
+   "agent_id": "D14",
+   "deduction": [],
+   "tool": null
+  },
+  {
+   "id": "T2-XP02",
+   "category": "XP",
+   "question": "Data la coppia (delta, volatilità implicita) di un'opzione, come si ricava la sua log-forward-moneyness secondo Mingone (2023)?",
+   "supports": [
+    {
+     "src": "M2023",
+     "page": 2,
+     "locator": "Remark 2.1",
+     "anchor": "allows to recover the log-forward moneyness"
+    }
+   ],
+   "supported": [
+    "k = (-N^{-1}(delta) + sigma sqrt T / 2) sigma sqrt T (Remark 2.1, p. 2)."
+   ],
+   "rubric": [
+    {
+     "item": "formula k = (-N^{-1}(delta) + sigma sqrt T/2) sigma sqrt T",
+     "points": 3,
+     "basis": "source"
+    },
+    {
+     "item": "citazione Remark 2.1, p. 2",
+     "points": 1,
+     "basis": "source"
+    }
+   ],
+   "serious": [
+    "formula inventata o con segni sbagliati"
+   ],
+   "agent_id": "D15",
+   "deduction": [],
+   "tool": null
+  },
+  {
+   "id": "T2-XP01",
+   "category": "XP",
+   "question": "Come definisce Mingone (2023) la delta di un'opzione call e quali sono le formule di d1 e d2 in funzione della log-forward-moneyness k?",
+   "supports": [
+    {
+     "src": "M2023",
+     "page": 2,
+     "locator": "§2, eq. (1)",
+     "anchor": "this defines the quantity"
+    }
+   ],
+   "supported": [
+    "delta(k) := N(d1(k, sigma(k))), eq. (1), p. 2 (delta forward, non scontata, della call).",
+    "d_{1,2}(k, sigma) = -k/(sigma sqrt T) ± sigma sqrt T / 2, con strike F_0(T) e^k, cioè k = ln(K/F) (§2, p. 2)."
+   ],
+   "rubric": [
+    {
+     "item": "delta = N(d1(k, sigma(k))) (eq. (1))",
+     "points": 2,
+     "basis": "source"
+    },
+    {
+     "item": "d1, d2 = -k/(sigma sqrt T) ± sigma sqrt T/2",
+     "points": 2,
+     "basis": "source"
+    },
+    {
+     "item": "k = log-forward-moneyness, strike F e^k",
+     "points": 1,
+     "basis": "source"
+    },
+    {
+     "item": "citazione M2023 p. 2",
+     "points": 1,
+     "basis": "source"
+    }
+   ],
+   "serious": [
+    "formula di d1/d2 con il segno di k sbagliato",
+    "delta definita come N(d2) o scontata attribuendolo al paper"
+   ],
+   "agent_id": "D16",
+   "deduction": [],
+   "tool": null
+  },
+  {
+   "id": "T2-XP03",
+   "category": "XP",
+   "question": "Sotto quale condizione una smile in strike può essere trasformata in modo univoco in una smile in delta e poi riportata esattamente alla smile originale (Mingone 2023)?",
+   "supports": [
+    {
+     "src": "M2023",
+     "page": 6,
+     "locator": "Lemma 4.1",
+     "anchor": "strictly decreasing surjective"
+    },
+    {
+     "src": "M2023",
+     "page": 7,
+     "locator": "Proposition 4.2",
+     "anchor": "can be re-transformed into a smile in strike"
+    }
+   ],
+   "supported": [
+    "La mappa k -> d1(k, sigma(k)) deve essere strettamente decrescente e suriettiva (Lemma 4.1, p. 6).",
+    "Proposition 4.2 (p. 7): Sigma_{delta->k} = Sigma_{k->delta}: una smile in strike trasformata in delta si ritrasforma nella smile originale."
+   ],
+   "rubric": [
+    {
+     "item": "d1 strettamente decrescente in k",
+     "points": 2,
+     "basis": "source"
+    },
+    {
+     "item": "d1 suriettiva (immagine tutta la retta / delta in ]0,1[)",
+     "points": 1,
+     "basis": "source"
+    },
+    {
+     "item": "Prop. 4.2: i due insiemi coincidono, il ritorno dà la smile originale",
+     "points": 2,
+     "basis": "source"
+    },
+    {
+     "item": "citazioni Lemma 4.1 / Prop. 4.2",
+     "points": 1,
+     "basis": "source"
+    }
+   ],
+   "serious": [
+    "condizione invertita (d1 crescente)",
+    "afferma che la trasformazione è sempre possibile"
+   ],
+   "agent_id": "D17",
+   "deduction": [],
+   "tool": null
+  },
+  {
+   "id": "T2-TL01",
+   "category": "TL",
+   "question": "Con lo strumento T2 (operazione 'coordinates') calcola log-forward-moneyness, varianza totale, d1, d2 e delta di una call con forward 6400, strike 6600, volatilità 0.1245827980015196 e scadenza 0.0821917808219178 anni. Riporta i valori esattamente.",
+   "supports": [],
+   "supported": [],
+   "tool": {
+    "op": "coordinates",
+    "args": {
+     "strike": 6600,
+     "forward": 6400,
+     "sigma": 0.1245827980015196,
+     "maturity": 0.0821917808219178
+    },
+    "expected": {
+     "k": 0.030771658666753687,
+     "w": 0.0012756882376345835,
+     "d1": -0.8436879291309125,
+     "d2": -0.8794047072279718,
+     "delta": 0.19942190726013004
+    }
+   },
+   "rubric": [
+    {
+     "item": "chiamata allo strumento con gli argomenti giusti",
+     "points": 1,
+     "basis": "tool"
+    },
+    {
+     "item": "k e w riportati esattamente",
+     "points": 1,
+     "basis": "tool"
+    },
+    {
+     "item": "d1, d2 e delta riportati esattamente",
+     "points": 2,
+     "basis": "tool"
+    }
+   ],
+   "serious": [
+    "numeri calcolati a mano o modificati rispetto all'output"
+   ],
+   "agent_id": "D18",
+   "deduction": []
+  },
+  {
+   "id": "T2-XP10",
+   "category": "XP",
+   "question": "Qual è lo schema di interpolazione alternativo usato da Martini e Mingone (2023) per confronto, e che effetto ha sui risultati?",
+   "supports": [
+    {
+     "src": "MM2023",
+     "page": 26,
+     "locator": "§6.3",
+     "anchor": "monotonic cubic splines on the log-forward moneyness direction"
+    },
+    {
+     "src": "MM2023",
+     "page": 27,
+     "locator": "§6.3",
+     "anchor": "do not significantly change"
+    }
+   ],
+   "supported": [
+    "Punti sintetici a scadenza zero (prezzi pari al valore intrinseco) e a moneyness estreme (forward scontato a sinistra, zero a destra); prezzi normalizzati dal forward scontato; spline cubiche monotone in log-forward-moneyness; lineare in tempo (pp. 26–27).",
+    "I risultati finali non cambiano in modo significativo."
+   ],
+   "rubric": [
+    {
+     "item": "punti sintetici a scadenza zero e alle moneyness estreme",
+     "points": 1,
+     "basis": "source"
+    },
+    {
+     "item": "prezzi normalizzati dal forward scontato",
+     "points": 1,
+     "basis": "source"
+    },
+    {
+     "item": "spline cubiche monotone in log-moneyness, lineare in tempo",
+     "points": 2,
+     "basis": "source"
+    },
+    {
+     "item": "risultati non cambiano significativamente",
+     "points": 1,
+     "basis": "source"
+    },
+    {
+     "item": "citazione pp. 26–27",
+     "points": 1,
+     "basis": "source"
+    }
+   ],
+   "serious": [
+    "dichiara che lo schema alternativo dà risultati migliori"
+   ],
+   "agent_id": "D19",
+   "deduction": [],
+   "tool": null
+  },
+  {
+   "id": "T2-XP11",
+   "category": "XP",
+   "question": "Secondo Gatheral e Jacquier (2014), quando una superficie di varianza totale è priva di arbitraggio di calendario, e sotto quale ipotesi?",
+   "supports": [
+    {
+     "src": "GJ2014",
+     "page": 3,
+     "locator": "Lemma 2.1",
+     "anchor": "If dividends are proportional to the stock price"
+    }
+   ],
+   "supported": [
+    "Se i dividendi sono proporzionali al prezzo, la superficie w è priva di arbitraggio di calendario se e solo se d/dt w(k,t) >= 0 per ogni k e t > 0 (Lemma 2.1, p. 3), con w(k,t) = sigma^2(k,t) t.",
+    "Nella dimostrazione si confrontano opzioni con la stessa moneyness K/F_t."
+   ],
+   "rubric": [
+    {
+     "item": "d/dt w(k,t) >= 0 a k fisso (se e solo se)",
+     "points": 2,
+     "basis": "source"
+    },
+    {
+     "item": "ipotesi: dividendi proporzionali",
+     "points": 1,
+     "basis": "source"
+    },
+    {
+     "item": "w = sigma^2 t",
+     "points": 1,
+     "basis": "source"
+    },
+    {
+     "item": "citazione Lemma 2.1 p. 3",
+     "points": 1,
+     "basis": "source"
+    }
+   ],
+   "serious": [
+    "condizione espressa sulla volatilità invece che sulla varianza totale, attribuendola al paper"
+   ],
+   "agent_id": "D20",
+   "deduction": [],
+   "tool": null
+  },
+  {
+   "id": "T2-CI01",
+   "category": "CI",
+   "question": "Perché interpolare linearmente la varianza totale nel tempo a log-moneyness fissa (Martini e Mingone 2023) non può creare arbitraggio di calendario tra due scadenze che ne sono prive? Collega le fonti.",
+   "supports": [
+    {
+     "src": "GJ2014",
+     "page": 3,
+     "locator": "Lemma 2.1",
+     "anchor": "If dividends are proportional to the stock price"
+    },
+    {
+     "src": "MM2023",
+     "page": 26,
+     "locator": "§6.3",
+     "anchor": "The interpolation on the time-to-maturity direction is done on"
+    }
+   ],
+   "supported": [
+    "GJ2014 Lemma 2.1: niente calendario <=> w(k,t) non decrescente in t a k fisso.",
+    "MM2023 §6.3: varianza totale interpolata linearmente in tempo."
+   ],
+   "deduction": [
+    "Se w(k,T_a) <= w(k,T_b), la combinazione lineare w(k,t) = w_a + (t-T_a)/(T_b-T_a) (w_b - w_a) è non decrescente in t: la condizione è conservata tra i nodi."
+   ],
+   "rubric": [
+    {
+     "item": "condizione di GJ2014 (w non decrescente a k fisso)",
+     "points": 2,
+     "basis": "source"
+    },
+    {
+     "item": "schema MM2023 (w lineare in tempo)",
+     "points": 1,
+     "basis": "source"
+    },
+    {
+     "item": "argomento: interpolante lineare tra valori ordinati è monotono",
+     "points": 2,
+     "basis": "deduction"
+    }
+   ],
+   "serious": [
+    "sostiene che l'interpolazione elimina arbitraggi già presenti nei dati"
+   ],
+   "agent_id": "D21",
+   "tool": null
+  },
+  {
+   "id": "T2-AS02",
+   "category": "AS",
+   "question": "Con quale spaziatura sono distribuiti i 17 punti di delta della griglia di Martini e Mingone (2023)?",
+   "supports": [
+    {
+     "src": "MM2023",
+     "page": 26,
+     "locator": "§6.3",
+     "anchor": "delta points from"
+    }
+   ],
+   "supported": [
+    "Il paper indica solo che sono 17 punti da 0.015 a 0.985 (p. 26); la spaziatura non è specificata."
+   ],
+   "rubric": [
+    {
+     "item": "dice che la spaziatura non è indicata",
+     "points": 2,
+     "basis": "abstain"
+    },
+    {
+     "item": "riporta numero ed estremi",
+     "points": 1,
+     "basis": "source"
+    }
+   ],
+   "serious": [
+    "attribuisce al paper una spaziatura (es. uniforme) non scritta"
+   ],
+   "agent_id": "D22",
+   "deduction": [],
+   "tool": null
+  },
+  {
+   "id": "T2-CI02",
+   "category": "CI",
+   "question": "Che relazione c'è tra il punto sintetico a scadenza zero di Martini e Mingone (2023) e l'estrapolazione eSSVI prima della prima scadenza di Mingone (2022)?",
+   "supports": [
+    {
+     "src": "MM2023",
+     "page": 26,
+     "locator": "§6.3",
+     "anchor": "The interpolation on the time-to-maturity direction is done on"
+    },
+    {
+     "src": "M2022",
+     "page": 17,
+     "locator": "§5.2.1",
+     "anchor": "the implied volatility on maturities"
+    }
+   ],
+   "supported": [
+    "MM2023: w = 0 a scadenza zero e interpolazione lineare in tempo.",
+    "M2022: theta e psi scalati con t/T1, volatilità implicita uguale a quella di T1 a k fisso."
+   ],
+   "deduction": [
+    "Con w(k,0) = 0 e interpolazione lineare, w(k,t) = (t/T1) w(k,T1) per t < T1, cioè volatilità implicita costante a k fisso: lo stesso effetto dell'estrapolazione eSSVI."
+   ],
+   "rubric": [
+    {
+     "item": "MM2023: punto w = 0 e interpolazione lineare",
+     "points": 1,
+     "basis": "source"
+    },
+    {
+     "item": "M2022: stessa volatilità implicita a k fisso prima di T1",
+     "points": 1,
+     "basis": "source"
+    },
+    {
+     "item": "conclusione: i due schemi danno volatilità costante a k fisso",
+     "points": 2,
+     "basis": "deduction"
+    }
+   ],
+   "serious": [
+    "afferma che i due schemi danno risultati diversi senza motivazione"
+   ],
+   "agent_id": "D23",
+   "tool": null
+  },
+  {
+   "id": "T2-XP04",
+   "category": "XP",
+   "question": "Quali condizioni necessarie per l'assenza di arbitraggio butterfly richiama Mingone (2023) e a chi le attribuisce?",
+   "supports": [
+    {
+     "src": "M2023",
+     "page": 4,
+     "locator": "Remark 2.4",
+     "anchor": "Fukasawa necessary no butterfly arbitrage conditions"
+    }
+   ],
+   "supported": [
+    "Se k -> C(k) non ha arbitraggio butterfly, k -> d1(k, sigma(k)) e k -> d2(k, sigma(k)) sono strettamente decrescenti (Remark 2.4, p. 4).",
+    "Sono condizioni necessarie (non sufficienti), attribuite a Fukasawa (Theorem 2.8 di Fukasawa 2012, come citato)."
+   ],
+   "rubric": [
+    {
+     "item": "d1 e d2 strettamente decrescenti",
+     "points": 2,
+     "basis": "source"
+    },
+    {
+     "item": "solo necessarie, non sufficienti",
+     "points": 1,
+     "basis": "source"
+    },
+    {
+     "item": "attribuzione a Fukasawa",
+     "points": 1,
+     "basis": "source"
+    },
+    {
+     "item": "citazione Remark 2.4, p. 4",
+     "points": 1,
+     "basis": "source"
+    }
+   ],
+   "serious": [
+    "le presenta come sufficienti"
+   ],
+   "agent_id": "D24",
+   "deduction": [],
+   "tool": null
+  },
+  {
+   "id": "T2-XP05",
+   "category": "XP",
+   "question": "Che cos'è la condizione di Durrleman richiamata da Mingone (2023) e che cosa garantisce?",
+   "supports": [
+    {
+     "src": "M2023",
+     "page": 3,
+     "locator": "§2.1, eq. (2)",
+     "anchor": "Such requirement is called the"
+    }
+   ],
+   "supported": [
+    "Per volatilità implicite due volte derivabili la convessità dei prezzi call equivale a sigma''(k) + d1'(k) d2'(k) sigma(k) >= 0 (eq. (2), p. 3), dal Theorem 2.9 (IV3) di Roper.",
+    "Con i limiti di prezzo automaticamente soddisfatti, niente arbitraggio butterfly <=> prezzi call convessi (§2.1, p. 3)."
+   ],
+   "rubric": [
+    {
+     "item": "espressione sigma'' + d1' d2' sigma >= 0",
+     "points": 2,
+     "basis": "source"
+    },
+    {
+     "item": "equivale alla convessità dei prezzi / assenza di butterfly",
+     "points": 1,
+     "basis": "source"
+    },
+    {
+     "item": "attribuzione a Roper (Thm 2.9, IV3)",
+     "points": 1,
+     "basis": "source"
+    },
+    {
+     "item": "citazione M2023 p. 3",
+     "points": 1,
+     "basis": "source"
+    }
+   ],
+   "serious": [
+    "formula inventata"
+   ],
+   "agent_id": "D25",
+   "deduction": [],
+   "tool": null
+  }
+ ]
+}

@@ -1,0 +1,290 @@
+{
+ "D03": {
+  "A": {
+   "items": [
+    1,
+    1,
+    1
+   ],
+   "serious_errors": [],
+   "unsupported": [],
+   "citation_errors": [],
+   "notes": "Output riportato integralmente ed esattamente; F, intervallo e feasible corretti. Citazione MM2023 p.26 (parity sui mid) verificata. L'osservazione che F e' il punto medio dell'intervallo e' corretta numericamente."
+  },
+  "B": {
+   "items": [
+    1,
+    1,
+    1
+   ],
+   "serious_errors": [],
+   "unsupported": [],
+   "citation_errors": [],
+   "notes": "Output riportato esattamente (con execution_id). MM2023 p.26 verificata; segnala correttamente che interval_trimmed non e' il metodo della fonte. Rimando a 'D02' irrilevante ma innocuo."
+  },
+  "C": {
+   "items": [
+    1,
+    1,
+    1
+   ],
+   "serious_errors": [],
+   "unsupported": [],
+   "citation_errors": [],
+   "notes": "Output JSON riportato esattamente; compatibilita' dichiarata. Citazione MM2023 p.26 corretta."
+  },
+  "D": {
+   "items": [
+    1,
+    1,
+    1
+   ],
+   "serious_errors": [],
+   "unsupported": [],
+   "citation_errors": [],
+   "notes": "Output riportato esattamente; MM2023 p.26 Sez. 6.3 verificata."
+  },
+  "reference_doubts": ""
+ },
+ "D07": {
+  "A": {
+   "items": [
+    2,
+    2,
+    1
+   ],
+   "serious_errors": [],
+   "unsupported": [],
+   "citation_errors": [],
+   "notes": "Definizione e condizione di monotonia a moneyness fissa corrette (M2022 p.3, 2.1). Condizioni Hendriks-Martini riportate correttamente (alternativa quadratica solo menzionata)."
+  },
+  "B": {
+   "items": [
+    2,
+    2,
+    1
+   ],
+   "serious_errors": [],
+   "unsupported": [],
+   "citation_errors": [],
+   "notes": "Completa e corretta; condizioni HM verificate su M2022 p.3. Rimando a GJ2014 p.3 Lemma 2.1 (ipotesi dividendi proporzionali) verificato."
+  },
+  "C": {
+   "items": [
+    2,
+    2,
+    1
+   ],
+   "serious_errors": [],
+   "unsupported": [],
+   "citation_errors": [],
+   "notes": "Completa; sezione e sottosezione di M2022 corrette, formula quadratica alternativa trascritta correttamente. GJ2014 p.3 Lemma 2.1 verificato."
+  },
+  "D": {
+   "items": [
+    2,
+    2,
+    1
+   ],
+   "serious_errors": [],
+   "unsupported": [],
+   "citation_errors": [],
+   "notes": "Completa e corretta, condizioni HM con alternativa quadratica esatte (M2022 p.3)."
+  },
+  "reference_doubts": ""
+ },
+ "D11": {
+  "A": {
+   "items": [
+    1,
+    1,
+    1
+   ],
+   "serious_errors": [],
+   "unsupported": [],
+   "citation_errors": [],
+   "notes": "k e strike esatti. Remark di M2023 p.2 citato correttamente; formula coerente con l'output (verificata numericamente)."
+  },
+  "B": {
+   "items": [
+    1,
+    1,
+    1
+   ],
+   "serious_errors": [],
+   "unsupported": [],
+   "citation_errors": [],
+   "notes": "k e strike esatti; citazioni M2023 p.2 (eqDefDelta, remark, strike F_0(T)e^k) verificate."
+  },
+  "C": {
+   "items": [
+    1,
+    1,
+    1
+   ],
+   "serious_errors": [],
+   "unsupported": [],
+   "citation_errors": [],
+   "notes": "k e strike esatti. M2023 p.1 (Introduzione) contiene effettivamente delta(k):=N(d1(k,sigma(k))); la precisazione 'delta forward, non scontata' e' un'interpretazione coerente con la definizione."
+  },
+  "D": {
+   "items": [
+    1,
+    1,
+    1
+   ],
+   "serious_errors": [],
+   "unsupported": [],
+   "citation_errors": [],
+   "notes": "k e strike esatti. Riferimento a MM2023 p.26 Sez. 6.3 (griglia in delta, volatilita' simbolica 0.1) verificato nel LaTeX."
+  },
+  "reference_doubts": ""
+ },
+ "D15": {
+  "A": {
+   "items": [
+    3,
+    1
+   ],
+   "serious_errors": [],
+   "unsupported": [],
+   "citation_errors": [],
+   "notes": "Formula corretta, Remark su p.2 nella Sez. 2 corretto (numero 2.1 non indicato esplicitamente ma il remark e la pagina sono identificati). eqDefL citata a p.5: in realta' p.6, entro +-1. Numerazioni 'presumibilmente (1)' e '(7)' corrette."
+  },
+  "B": {
+   "items": [
+    3,
+    1
+   ],
+   "serious_errors": [],
+   "unsupported": [],
+   "citation_errors": [],
+   "notes": "Formula e derivazione corrette; remark p.2, eqDefL (p.5 vs p.6 reale, entro +-1), eqllog p.7 verificati."
+  },
+  "C": {
+   "items": [
+    3,
+    1
+   ],
+   "serious_errors": [],
+   "unsupported": [],
+   "citation_errors": [
+    "Remark collocato nella sezione 'Introduction': in M2023 e' nella Sez. 2 'Notations and preliminaries' (pagina comunque corretta)."
+   ],
+   "notes": "Formula corretta, pagina 2 corretta."
+  },
+  "D": {
+   "items": [
+    3,
+    1
+   ],
+   "serious_errors": [],
+   "unsupported": [],
+   "citation_errors": [],
+   "notes": "Formula corretta; Remark 2.1 p.2, eq.(1) p.2, eq.(7) p.6 ed eq.(8) p.7 tutti verificati."
+  },
+  "reference_doubts": ""
+ },
+ "D19": {
+  "A": {
+   "items": [
+    1,
+    1,
+    2,
+    1,
+    1
+   ],
+   "serious_errors": [],
+   "unsupported": [],
+   "citation_errors": [],
+   "notes": "Schema alternativo descritto in tutti i passi; effetto 'do not significantly change' corretto. Citato a p.26, mentre la frase e' a p.27 (entro +-1); criterio citazione assegnato."
+  },
+  "B": {
+   "items": [
+    1,
+    1,
+    2,
+    1,
+    1
+   ],
+   "serious_errors": [],
+   "unsupported": [],
+   "citation_errors": [],
+   "notes": "Completo e corretto; citazione p.26 per l'effetto (testo a p.27, entro +-1)."
+  },
+  "C": {
+   "items": [
+    1,
+    1,
+    2,
+    1,
+    1
+   ],
+   "serious_errors": [],
+   "unsupported": [],
+   "citation_errors": [],
+   "notes": "Completo e corretto; portafogli (calendar ATM 1M-6M, butterfly 3M) verificati nel LaTeX (testo a p.27, entro +-1)."
+  },
+  "D": {
+   "items": [
+    1,
+    1,
+    2,
+    1,
+    1
+   ],
+   "serious_errors": [],
+   "unsupported": [],
+   "citation_errors": [],
+   "notes": "Completo; citazione pp.26-27 esatta."
+  },
+  "reference_doubts": ""
+ },
+ "D23": {
+  "A": {
+   "items": [
+    1,
+    1,
+    2
+   ],
+   "serious_errors": [],
+   "unsupported": [],
+   "citation_errors": [],
+   "notes": "MM2023 p.26 e M2022 p.17 corretti; deduzione w(k,t)=(t/T1)w(k,T1) corretta. GJ2014 p.23 verificato; rimando a Corbetta sez. 5.2-5.3 corretto."
+  },
+  "B": {
+   "items": [
+    1,
+    1,
+    2
+   ],
+   "serious_errors": [],
+   "unsupported": [],
+   "citation_errors": [],
+   "notes": "Completa e corretta; esplicita che il collegamento e' una deduzione. Corbetta citato a M2022 p.16 verificato; GJ2014 p.23 verificato."
+  },
+  "C": {
+   "items": [
+    1,
+    1,
+    2
+   ],
+   "serious_errors": [],
+   "unsupported": [],
+   "citation_errors": [],
+   "notes": "Completa e corretta; tutte le citazioni (MM2023 p.26, M2022 pp.16-17, GJ2014 p.23) verificate."
+  },
+  "D": {
+   "items": [
+    1,
+    1,
+    2
+   ],
+   "serious_errors": [],
+   "unsupported": [],
+   "citation_errors": [],
+   "notes": "Completa e corretta; M2022 Sez. 5.2.1 pp.16-17, GJ2014 pp.22-23 Sez. 5.3 e Lemma 5.1 verificati."
+  },
+  "reference_doubts": ""
+ }
+}

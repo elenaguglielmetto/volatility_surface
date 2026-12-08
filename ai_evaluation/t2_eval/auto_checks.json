@@ -1,0 +1,42 @@
+{
+ "auto": {
+  "direct": {
+   "answered": 25,
+   "bad_pages": 0,
+   "quotes": 46,
+   "bad_quotes": 17
+  },
+  "rag": {
+   "answered": 25,
+   "bad_pages": 0,
+   "quotes": 53,
+   "bad_quotes": 17
+  },
+  "cag": {
+   "answered": 25,
+   "bad_pages": 0,
+   "quotes": 60,
+   "bad_quotes": 16
+  },
+  "kag": {
+   "answered": 25,
+   "bad_pages": 0,
+   "quotes": 57,
+   "bad_quotes": 19
+  }
+ },
+ "tool_ok": {
+  "direct|D03": true,
+  "direct|D11": true,
+  "direct|D18": true,
+  "rag|D03": true,
+  "rag|D11": true,
+  "rag|D18": true,
+  "cag|D03": true,
+  "cag|D11": true,
+  "cag|D18": true,
+  "kag|D03": true,
+  "kag|D11": true,
+  "kag|D18": true
+ }
+}

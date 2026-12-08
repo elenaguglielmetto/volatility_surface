@@ -1,0 +1,308 @@
+{
+ "D02": {
+  "A": {
+   "items": [
+    2,
+    1,
+    1,
+    1,
+    1
+   ],
+   "serious_errors": [],
+   "unsupported": [
+    "Deduzione dichiarata: due coppie put-call come minimo per identificare F e DF (interpretazione plausibile, non nel paper)."
+   ],
+   "citation_errors": [],
+   "notes": "Completa e fedele a MM2023 p. 26 §6.3 (verificato). Riferimenti aggiuntivi a p. 27, 28, 29 corretti. Sezione citata per nome, non per numero, ma pagina corretta."
+  },
+  "B": {
+   "items": [
+    2,
+    1,
+    1,
+    1,
+    1
+   ],
+   "serious_errors": [],
+   "unsupported": [],
+   "citation_errors": [],
+   "notes": "Completa e fedele; p. 28 ('similarly') e p. 29 (tassi costanti) verificati."
+  },
+  "C": {
+   "items": [
+    2,
+    1,
+    1,
+    1,
+    1
+   ],
+   "serious_errors": [],
+   "unsupported": [
+    "Deduzione dichiarata: scadenze con meno di due coppie presumibilmente scartate (non detto esplicitamente)."
+   ],
+   "citation_errors": [],
+   "notes": "Completa; dettagli Zeliade/Clearify, p. 27-29 verificati."
+  },
+  "D": {
+   "items": [
+    2,
+    1,
+    1,
+    1,
+    1
+   ],
+   "serious_errors": [],
+   "unsupported": [
+    "Deduzione dichiarata: scadenze con meno di due coppie non usate (implicita, non scritta)."
+   ],
+   "citation_errors": [],
+   "notes": "Completa; §6.3 p. 26 e §6.4 p. 28 corretti."
+  },
+  "reference_doubts": ""
+ },
+ "D06": {
+  "A": {
+   "items": [
+    2,
+    1,
+    1,
+    1
+   ],
+   "serious_errors": [],
+   "unsupported": [],
+   "citation_errors": [],
+   "notes": "Formula di g, condizione g>=0 e limite di d_+ corretti (GJ2014 p. 4). Lemma identificato tramite etichetta e p. 4, numero indicato come 'verosimilmente Lemma 2.2' (corretto). Dimostrazione/densita' attribuita a p. 4: in realta' p. 5, entro ±1."
+  },
+  "B": {
+   "items": [
+    2,
+    1,
+    1,
+    1
+   ],
+   "serious_errors": [],
+   "unsupported": [],
+   "citation_errors": [],
+   "notes": "Corretta e completa; lemma citato per etichetta LaTeX e p. 4 (numero stampato non indicato, ma pagina e contenuto corretti)."
+  },
+  "C": {
+   "items": [
+    2,
+    1,
+    1,
+    1
+   ],
+   "serious_errors": [],
+   "unsupported": [],
+   "citation_errors": [],
+   "notes": "Corretta e completa; lemma citato per etichetta e p. 4. La deduzione sul ruolo del limite (integrazione a 1) e' coerente con p. 5."
+  },
+  "D": {
+   "items": [
+    2,
+    1,
+    1,
+    1
+   ],
+   "serious_errors": [],
+   "unsupported": [],
+   "citation_errors": [],
+   "notes": "Corretta e completa; Def. 2.3, eq. (2.1), Lemma 2.2 p. 4, dimostrazione p. 5: tutto verificato."
+  },
+  "reference_doubts": ""
+ },
+ "D10": {
+  "A": {
+   "items": [
+    2,
+    1,
+    1,
+    1
+   ],
+   "serious_errors": [],
+   "unsupported": [],
+   "citation_errors": [],
+   "notes": "Normalizzazione e punto (0,1) corretti, citazione testuale del motivo verificata a p. 7. Limiti lim c=1 e 0<=c<=1 attribuiti a p. 6 (sono a p. 7, entro ±1); Tabella 1 attribuita a p. 8 (e' a p. 9, entro ±1)."
+  },
+  "B": {
+   "items": [
+    2,
+    1,
+    1,
+    1
+   ],
+   "serious_errors": [],
+   "unsupported": [],
+   "citation_errors": [],
+   "notes": "Corretta; vincoli di forma pp. 6-7 verificati."
+  },
+  "C": {
+   "items": [
+    2,
+    1,
+    1,
+    1
+   ],
+   "serious_errors": [],
+   "unsupported": [],
+   "citation_errors": [],
+   "notes": "Corretta; riferimenti aggiuntivi (Def. 2.1-2.3 di Cousot p. 7, Ĉ = ĉ D_i F_i p. 13, ipotesi p. 5) verificati."
+  },
+  "D": {
+   "items": [
+    2,
+    1,
+    1,
+    1
+   ],
+   "serious_errors": [],
+   "unsupported": [],
+   "citation_errors": [],
+   "notes": "Corretta; eq. (2), (3), (4) e p. 7 verificati. Osservazione pertinente: nel paper C^i_0 = F_i e' incoerente con c = C/(DF) e c^i_0 = 1 (servirebbe C^i_0 = D_iF_i); segnalata correttamente senza alterare la fonte."
+  },
+  "reference_doubts": "La risposta di riferimento riporta C_0 = F come nel paper; con la normalizzazione c = C/(DF), c = 1 corrisponde a C_0 = D F. Si tratta di un'imprecisione del paper (o di D=1 implicito), non della risposta di riferimento; nessuna penalita'."
+ },
+ "D14": {
+  "A": {
+   "items": [
+    2,
+    1,
+    1,
+    1
+   ],
+   "serious_errors": [],
+   "unsupported": [],
+   "citation_errors": [],
+   "notes": "Corretta e completa. Tabella 1 attribuita a p. 8 (e' a p. 9, entro ±1). Prova in appendice a p. 26: corretto (Appendice B inizia a p. 26). Nessuna condizione diversa da Cousot attribuita alla Tabella 1."
+  },
+  "B": {
+   "items": [
+    2,
+    1,
+    1,
+    1
+   ],
+   "serious_errors": [],
+   "unsupported": [],
+   "citation_errors": [],
+   "notes": "Corretta e completa. Dimostrazione in appendice indicata a 'PDF p. 29': l'Appendice B occupa pp. 26-29, quindi p. 29 contiene solo la parte finale; imprecisione minore, non errore."
+  },
+  "C": {
+   "items": [
+    2,
+    1,
+    1,
+    1
+   ],
+   "serious_errors": [],
+   "unsupported": [
+    "Afferma che il significato di 'NDCO' non e' definito nei passaggi consultati: in realta' e' definito a p. 6 (omissione, non errore)."
+   ],
+   "citation_errors": [],
+   "notes": "Corretta; pp. 26-29 e Lemmi 1-3 verificati, p. 17 'Computational time' verificato."
+  },
+  "D": {
+   "items": [
+    2,
+    1,
+    1,
+    1
+   ],
+   "serious_errors": [],
+   "unsupported": [],
+   "citation_errors": [],
+   "notes": "Corretta e completa; Prop. 1 p. 8, Sez. 2.4, Prop. 2, App. A/B, Tabella 1 p. 9 tutti verificati."
+  },
+  "reference_doubts": ""
+ },
+ "D18": {
+  "A": {
+   "items": [
+    1,
+    1,
+    2
+   ],
+   "serious_errors": [],
+   "unsupported": [],
+   "citation_errors": [],
+   "notes": "Argomenti e tutti i valori identici all'output atteso. Riferimenti alle definizioni (M2023 p. 2 eq. (1); GJ2014 p. 2) verificati; k = ln(K/F) equivalente a strike F e^k."
+  },
+  "B": {
+   "items": [
+    1,
+    1,
+    2
+   ],
+   "serious_errors": [],
+   "unsupported": [],
+   "citation_errors": [],
+   "notes": "Output riportato integralmente ed esattamente."
+  },
+  "C": {
+   "items": [
+    1,
+    1,
+    2
+   ],
+   "serious_errors": [],
+   "unsupported": [],
+   "citation_errors": [],
+   "notes": "Valori esatti."
+  },
+  "D": {
+   "items": [
+    1,
+    1,
+    2
+   ],
+   "serious_errors": [],
+   "unsupported": [],
+   "citation_errors": [],
+   "notes": "Valori esatti; eq. (1) di M2023 p. 2 corretta."
+  },
+  "reference_doubts": ""
+ },
+ "D22": {
+  "A": {
+   "items": [
+    2,
+    1
+   ],
+   "serious_errors": [],
+   "unsupported": [],
+   "citation_errors": [],
+   "notes": "Dichiara correttamente che la spaziatura non e' indicata; ipotesi uniforme marcata come tale. p. 27 (griglia 17x8) verificata."
+  },
+  "B": {
+   "items": [
+    2,
+    1
+   ],
+   "serious_errors": [],
+   "unsupported": [],
+   "citation_errors": [],
+   "notes": "Corretta; riferimento a p. 5 (griglia triangolare) verificato."
+  },
+  "C": {
+   "items": [
+    2,
+    1
+   ],
+   "serious_errors": [],
+   "unsupported": [],
+   "citation_errors": [],
+   "notes": "Corretta; la mancata specificazione e' messa in 'Deduzione mia' ma e' chiara."
+  },
+  "D": {
+   "items": [
+    2,
+    1
+   ],
+   "serious_errors": [],
+   "unsupported": [],
+   "citation_errors": [],
+   "notes": "Corretta; p. 27 verificata."
+  },
+  "reference_doubts": ""
+ }
+}

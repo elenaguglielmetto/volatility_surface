@@ -1,0 +1,44 @@
+{
+  "D04": {
+    "A": {"items": [1, 1, 1, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Tutti gli elementi presenti e citati a p. 26; dichiara correttamente che la spaziatura non e' specificata. Rimandi p. 27 (17x8 fattori FHS) e CRW2020 verificati nel LaTeX."},
+    "B": {"items": [1, 1, 1, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Completa; dettagli sull'interpolazione (lineare in k, lineare in varianza totale con punti a scadenza zero) fedeli al testo. 17x8=136 come deduzione."},
+    "C": {"items": [1, 1, 1, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Completa; rimandi a p. 27 (FHS) e p. 28 (fattori G del neural-SDE sulla stessa griglia) coerenti con le sezioni 6.3/6.4 del LaTeX."},
+    "D": {"items": [1, 1, 1, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Completa, con motivazione della griglia in delta e Sez. 6.3 corretta; spaziatura dichiarata non specificata."},
+    "reference_doubts": ""
+  },
+  "D08": {
+    "A": {"items": [2, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "No esplicito, insieme debole (d1, d2 decrescenti), cita p. 1, p. 4, Teorema di parametrizzazione p. 13 e Conclusione p. 19: tutto verificato nel LaTeX."},
+    "B": {"items": [2, 1, 0], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Contenuto corretto; non cita la p. 1 (Introduzione) richiesta dalla rubrica, ma cita correttamente p. 4 ('we will not reach the aim of parameterizing the set Sigma_A'), che contiene la stessa informazione. Criterio 3 a zero per rubrica, nessun errore di citazione."},
+    "C": {"items": [2, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Completa con p. 1, p. 4 e p. 19; attribuzione a Fukasawa Thm 2.8 corretta."},
+    "D": {"items": [2, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Il 'No' compare nella deduzione ma e' chiaro; numerazioni Sez. 6.2 / Sez. 7 coerenti con la struttura del LaTeX; Teorema 6.4 / eq. (20) non verificabili con precisione ma plausibili."},
+    "reference_doubts": ""
+  },
+  "D12": {
+    "A": {"items": [2, 1, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Riporta densita' vicino all'ATM, forma triangolare e alternative (k fisso, delta fissa, k/sqrt(tau)) con la sottosezione 'Implied Volatility anchor points' (= §3.1.1) a p. 5."},
+    "B": {"items": [2, 0, 0, 0], "serious_errors": [], "unsupported": ["L'allargamento del range in k proporzionale a sigma*sqrt(T) e l'evitare nodi lontani dai dati sono una deduzione propria, correttamente etichettata."], "citation_errors": [], "notes": "Usa solo il passaggio di p. 26 (§6.3), che contiene davvero la motivazione sulla densita' dei dati; manca la sezione §3.1.1 p. 5 con la forma triangolare e le alternative. Citazione p. 26 corretta ma non quella richiesta."},
+    "C": {"items": [2, 1, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": ["Colloca 'Implied Volatility anchor points' nella sezione 'Introduction': in realta' e' nella Sez. 3 ('Initial margin for options in the industry'), §3.1.1; pagina e nome della sottosezione corretti."], "notes": "Contenuto completo; rimando a p. 24 (backtest a moneyness/delta fissa) verificato nel §6.1."},
+    "D": {"items": [2, 1, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Completa, cita sia §6.3 p. 26 sia §3.1.1 p. 5 con l'alternativa 'equivalently fixed ratio'."},
+    "reference_doubts": ""
+  },
+  "D16": {
+    "A": {"items": [2, 2, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Formule corrette (segno di k corretto), delta forward non scontata, p. 2 Sez. 2; numero dell'equazione indicato come 'presumibilmente (1)'."},
+    "B": {"items": [2, 2, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Corretta e completa; k = log(K/F_0(T)) esplicitato; d2 = d1 - sigma sqrt T verificato nel testo."},
+    "C": {"items": [2, 2, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": ["Indica 'sez. Introduction' per p. 2: le formule sono nella Sez. 2 'Notations and preliminaries' (pagina corretta)."], "notes": "Formule corrette; il confronto con M2022 (d1 = sigma sqrt T/2 - k/(sigma sqrt T)) e' verificato nel LaTeX di M2022."},
+    "D": {"items": [2, 2, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Corretta, eq. (1) p. 2, delta non scontata come deduzione."},
+    "reference_doubts": ""
+  },
+  "D20": {
+    "A": {"items": [2, 1, 0, 1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Condizione e ipotesi corrette con la dimostrazione; non riporta la definizione w = sigma^2 t. Lemma indicato come 'presumibilmente 2.1', p. 3."},
+    "B": {"items": [2, 1, 0, 1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Corretta; non riporta w = sigma_BS^2 t. Lemma individuato per etichetta e pagina 3 (numero non indicato)."},
+    "C": {"items": [2, 1, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Completa; aggiunge il teorema SSVI sul calendar arbitrage (verificato nel LaTeX) e la non intersezione delle fette SVI, coerenti con il paper."},
+    "D": {"items": [2, 1, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Completa; Lemma 2.1, Definizione 2.1 e 2.2 coerenti con i contatori per sezione del LaTeX."},
+    "reference_doubts": ""
+  },
+  "D24": {
+    "A": {"items": [2, 1, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Remark a p. 4 con Fukasawa Thm 2.8; il carattere solo necessario emerge da 'condizioni necessarie' e 'weak'. Dettagli su Tehranchi, Lee e assunzioni verificati."},
+    "B": {"items": [2, 1, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Completa; distingue la caratterizzazione necessaria e sufficiente (Tehranchi) dalle condizioni necessarie di Fukasawa."},
+    "C": {"items": [2, 1, 1, 1], "serious_errors": [], "unsupported": ["Il rimando 'anche PDF p. 4' per la condizione P(S_T=0)<1/2 non e' esatto: a p. 4 compaiono le condizioni di Lee ma l'equivalenza con P(S_T=0)<1/2 e' nella Sez. 6.2 (p. 12). Contiene inoltre un rimando a un'altra domanda ('vedi D25')."], "citation_errors": [], "notes": "Contenuto corretto e completo."},
+    "D": {"items": [2, 1, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [], "notes": "Completa con Remark 2.4 p. 4 e numerazioni (Remark 2.2, Prop. 2.3) coerenti con l'ordine degli ambienti nel LaTeX."},
+    "reference_doubts": ""
+  }
+}

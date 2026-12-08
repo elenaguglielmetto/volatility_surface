@@ -1,0 +1,6 @@
+{"time": "2026-12-07T21:02:19", "query": "normalised call price c = C/(D F) normalised strike k = K/F zero strike call", "ids": ["T2P0283", "T2P0303", "T2P0083", "T2P0296", "T2P0010", "T2P0276"]}
+{"time": "2026-12-07T21:02:22", "query": "add call option with zero strike k=0 price c=1 for each expiry boundary condition", "ids": ["T2P0286", "T2P0276", "T2P0277", "T2P0083", "T2P0216", "T2P0313"]}
+{"time": "2026-12-07T21:02:26", "query": "theorem SSVI surface free of butterfly arbitrage if theta phi(theta)(1+|rho|)<4 and theta phi(theta)^2 (1+|rho|) <= 4", "ids": ["T2P0239", "T2P0231", "T2P0236", "T2P0240", "T2P0242", "T2P0230"]}
+{"time": "2026-12-07T21:02:29", "query": "interpolation between two maturities eSSVI parameters linear in theta, theta rho, psi between calibrated slices", "ids": ["T2P0200", "T2P0180", "T2P0182", "T2P0183", "T2P0204", "T2P0257", "T2P0168", "T2P0205"]}
+{"time": "2026-12-07T21:02:32", "query": "extrapolation before the first maturity theta_t = lambda theta_1 psi_t = lambda psi_1 rho_t = rho_1 lambda = t/T_1 Butterfly conditions interpolated slice", "ids": ["T2P0203", "T2P0204", "T2P0200", "T2P0180", "T2P0205", "T2P0256"]}
+{"time": "2026-12-07T21:02:35", "query": "interpolated parameters satisfy Butterfly arbitrage conditions convexity psi_t rho_t interpolation proof", "ids": ["T2P0200", "T2P0177", "T2P0175", "T2P0176", "T2P0255"]}

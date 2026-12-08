@@ -1,0 +1,22 @@
+{
+ "direct": {
+  "tokens": 279679,
+  "tool_uses": 62,
+  "duration_s": 384
+ },
+ "rag": {
+  "tokens": 283891,
+  "tool_uses": 29,
+  "duration_s": 235
+ },
+ "cag": {
+  "tokens": 455549,
+  "tool_uses": 32,
+  "duration_s": 273
+ },
+ "kag": {
+  "tokens": 304064,
+  "tool_uses": 38,
+  "duration_s": 285
+ }
+}

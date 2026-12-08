@@ -1,4 +1,4 @@
-# Evaluation of the AI assistant (Task 1)
+# Evaluation of the AI assistant (Tasks 1 and 2)
 
 Files are in Italian; this page is the English map. The design and the final choice are summarised in
 `../docs/T1_AI_ARCHITECTURE.md`; the results are those of Section 11 of the report.
@@ -24,3 +24,18 @@ anchor against the PDF and LaTeX sources and re-runs the tool cases; with engine
 whose expected output predates the Bachelier branch. Re-running the agents requires an agent environment equivalent to
 the one used (Claude sub-agents with isolated workspaces, see `arch_eval_v1/PROMPTS.md`; local paths are replaced by
 `<WORK_DIR>`).
+
+## Task 2 (`t2_eval/`)
+
+The same protocol, applied to the five Task 2 papers. The results are in Section 11 of `../docs/T2_REPORT.md` and in decision T2-D8 of `../docs/T2_DECISIONS.md`.
+
+| File | Content |
+|---|---|
+| `build_dataset_t2.py`, `dataset_t2.json`, `REFERENCE_ANSWERS_T2.md` | The 25 questions, with anchors checked on the PDF, rubrics and serious errors. There are 18 explanation questions, 3 tool calculations, 2 citation checks and 2 questions that require abstaining. |
+| `agent_package/` | The only part given to the agents under test. |
+| `harness.py` | `make` builds the isolated workspaces, `collect` copies the runs and builds the blind scoring packets, `analyze` aggregates the scores. |
+| `PROMPTS.md`, `WORKSPACE_MANIFEST.json`, `BLIND_KEY.json` | Exact prompts, file fingerprints of each workspace, and the letter assigned to each architecture. |
+| `runs/2026-12-07/` | The runs: answers, access logs, tool calls and retrieval logs of direct, RAG, CAG and KAG. Also the scores and notes of the 4 blind scorers. |
+| `results.json`, `RESULTS.md`, `auto_checks.json`, `quote_check_filtered.json`, `usage.json` | Results, the automatic checks of pages, quotes and tool numbers, and token usage. |
+
+`quote_check_filtered.json` repeats the automatic quote check after removing false positives, that is tool field names, numbers and text spanning several lines.

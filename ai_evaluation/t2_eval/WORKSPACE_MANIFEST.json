@@ -1,0 +1,117 @@
+{
+ "dataset_sha256": "4a765d9e2a329a7eff9e125511d0e67627a1791627c1e93ed02d3e02298d2fab",
+ "halves": {
+  "A": [
+   "T2-XP13",
+   "T2-XP07",
+   "T2-TL03",
+   "T2-XP08",
+   "T2-XP15",
+   "T2-XP12",
+   "T2-XP16",
+   "T2-AS01",
+   "T2-XP09",
+   "T2-XP17",
+   "T2-TL02",
+   "T2-XP06",
+   "T2-XP14"
+  ],
+  "B": [
+   "T2-XP18",
+   "T2-XP02",
+   "T2-XP01",
+   "T2-XP03",
+   "T2-TL01",
+   "T2-XP10",
+   "T2-XP11",
+   "T2-CI01",
+   "T2-AS02",
+   "T2-CI02",
+   "T2-XP04",
+   "T2-XP05"
+  ]
+ },
+ "cag_context_sha256": "d7e53dd7b2092557ade83a3f6f6d4f5c27a06762b3cacd8fddea50deb75a79c0",
+ "graph_sha256": "073d5a2e6482bc1838fcd9e088b9ee486d40e2de50779bb97c3b94db22293c6e",
+ "corpus_sha256": "30d2155539f0218f3cf81eb23dbff644499e334fed312a40bd48f63592ac05c9",
+ "files": {
+  "direct_A": {
+   "INSTRUCTIONS.md": "870c9d2da7d798838893a528b08c43a4d01707e5696a0b66cdd29e5d019f98f0",
+   "QUESTIONS.md": "4f519f050eec7013f58991149e27c706d3101b2646c321badd6d9cad400fa0dd",
+   "T2_TOOL_SPEC.md": "8a1886230f6380dfa0c70a83bdf3a9eb83eebd6a42ed09b6c3dbd6c35f2352c7",
+   "sources/CRW2020_DetectRepairArbitrage__arXiv2008.09454v1.pdf": "ff06a55bd867136feea9c3dbd73d4d0ed50b21b7a85386e2d4f0269f6fe1423f",
+   "sources/CRW2020_main.tex": "c180c7d589016796c8a3768c4e9361f994001974ec4c3313f02a182f4c9739b1",
+   "sources/GJ2014_ArbFreeSVI__arXiv1204.0646v4.pdf": "d4f938b8b988dbd594160a791df5ef5dd9a1740287f26f6f8034258e3c21c7cc",
+   "sources/GJ2014_svi_revised_130316A.tex": "cf797a4d14d82783a6cdc874d61a8dfd0591a7366308cd04e6e3a0c54056429f",
+   "sources/M2022_GlobalESSVI__arXiv2204.00312v1.pdf": "cfa6175e3913547e8e3e4f32392053a5ddc5a98dcabce8f1f8e3df7634635fd6",
+   "sources/M2022_combined.tex": "784e0a5877a944a6f5f53c158332816acb0e8193c044ddcf98a117e9bf3c037b",
+   "sources/M2023_SmilesInDelta__arXiv2209.00406v1.pdf": "b84ec94d30b2655df53558a1c20417288c5fb57950e1ae65f75954a58962c1d1",
+   "sources/M2023_combined.tex": "be2e7359852e5a356e01be2e9c2ddf4cf2d8048a46f9e90495ae980f641b6242",
+   "sources/MM2023_InitialMargin__arXiv2306.16346v1.pdf": "564b806e4bb42a1465218219d92ad8b4536d9ec497fb25368b4c13f29ee9ccce",
+   "sources/MM2023_combined.tex": "7195d2a68824ee026defdd848f70f4fe911624f06632c2bfed28cfb9bc2b31ad",
+   "t2_tool.py": "85f776cc80648567ac4144d1f5e73b6015b7e9655a97eb9094cf1a854e875d6c"
+  },
+  "direct_B": {
+   "INSTRUCTIONS.md": "870c9d2da7d798838893a528b08c43a4d01707e5696a0b66cdd29e5d019f98f0",
+   "QUESTIONS.md": "d6f9dddc4018f043ffc9be780b7fabcf335a8c52a833ff35cf41e1dd3ab1711f",
+   "T2_TOOL_SPEC.md": "8a1886230f6380dfa0c70a83bdf3a9eb83eebd6a42ed09b6c3dbd6c35f2352c7",
+   "sources/CRW2020_DetectRepairArbitrage__arXiv2008.09454v1.pdf": "ff06a55bd867136feea9c3dbd73d4d0ed50b21b7a85386e2d4f0269f6fe1423f",
+   "sources/CRW2020_main.tex": "c180c7d589016796c8a3768c4e9361f994001974ec4c3313f02a182f4c9739b1",
+   "sources/GJ2014_ArbFreeSVI__arXiv1204.0646v4.pdf": "d4f938b8b988dbd594160a791df5ef5dd9a1740287f26f6f8034258e3c21c7cc",
+   "sources/GJ2014_svi_revised_130316A.tex": "cf797a4d14d82783a6cdc874d61a8dfd0591a7366308cd04e6e3a0c54056429f",
+   "sources/M2022_GlobalESSVI__arXiv2204.00312v1.pdf": "cfa6175e3913547e8e3e4f32392053a5ddc5a98dcabce8f1f8e3df7634635fd6",
+   "sources/M2022_combined.tex": "784e0a5877a944a6f5f53c158332816acb0e8193c044ddcf98a117e9bf3c037b",
+   "sources/M2023_SmilesInDelta__arXiv2209.00406v1.pdf": "b84ec94d30b2655df53558a1c20417288c5fb57950e1ae65f75954a58962c1d1",
+   "sources/M2023_combined.tex": "be2e7359852e5a356e01be2e9c2ddf4cf2d8048a46f9e90495ae980f641b6242",
+   "sources/MM2023_InitialMargin__arXiv2306.16346v1.pdf": "564b806e4bb42a1465218219d92ad8b4536d9ec497fb25368b4c13f29ee9ccce",
+   "sources/MM2023_combined.tex": "7195d2a68824ee026defdd848f70f4fe911624f06632c2bfed28cfb9bc2b31ad",
+   "t2_tool.py": "85f776cc80648567ac4144d1f5e73b6015b7e9655a97eb9094cf1a854e875d6c"
+  },
+  "rag_A": {
+   "INITIAL_RETRIEVAL.md": "d9804d231a5b171c35f6bf671d9bd0082580cd4dbd95ecafc470a9406770c50e",
+   "INSTRUCTIONS.md": "bb62fc4a387b1c18728324529885b4582efeffbabb0edd880750f18be7c56446",
+   "QUESTIONS.md": "4f519f050eec7013f58991149e27c706d3101b2646c321badd6d9cad400fa0dd",
+   "T2_TOOL_SPEC.md": "8a1886230f6380dfa0c70a83bdf3a9eb83eebd6a42ed09b6c3dbd6c35f2352c7",
+   "rag_search.py": "ac010b1e7330b441cfc4b20e1dc94fa5aca65663b87b69be672a445ae995e9db",
+   "t2_tool.py": "85f776cc80648567ac4144d1f5e73b6015b7e9655a97eb9094cf1a854e875d6c"
+  },
+  "rag_B": {
+   "INITIAL_RETRIEVAL.md": "5c89c601659667bace8e11ea93894590365bc7b96250171c16ae53d1842a7deb",
+   "INSTRUCTIONS.md": "bb62fc4a387b1c18728324529885b4582efeffbabb0edd880750f18be7c56446",
+   "QUESTIONS.md": "d6f9dddc4018f043ffc9be780b7fabcf335a8c52a833ff35cf41e1dd3ab1711f",
+   "T2_TOOL_SPEC.md": "8a1886230f6380dfa0c70a83bdf3a9eb83eebd6a42ed09b6c3dbd6c35f2352c7",
+   "rag_search.py": "ac010b1e7330b441cfc4b20e1dc94fa5aca65663b87b69be672a445ae995e9db",
+   "t2_tool.py": "85f776cc80648567ac4144d1f5e73b6015b7e9655a97eb9094cf1a854e875d6c"
+  },
+  "cag_A": {
+   "CAG_CONTEXT.md": "d7e53dd7b2092557ade83a3f6f6d4f5c27a06762b3cacd8fddea50deb75a79c0",
+   "INSTRUCTIONS.md": "772114b6861012cbb53f9a6151a191eb658369655be9b158074c3842d14a1321",
+   "QUESTIONS.md": "4f519f050eec7013f58991149e27c706d3101b2646c321badd6d9cad400fa0dd",
+   "T2_TOOL_SPEC.md": "8a1886230f6380dfa0c70a83bdf3a9eb83eebd6a42ed09b6c3dbd6c35f2352c7",
+   "t2_tool.py": "85f776cc80648567ac4144d1f5e73b6015b7e9655a97eb9094cf1a854e875d6c"
+  },
+  "cag_B": {
+   "CAG_CONTEXT.md": "d7e53dd7b2092557ade83a3f6f6d4f5c27a06762b3cacd8fddea50deb75a79c0",
+   "INSTRUCTIONS.md": "772114b6861012cbb53f9a6151a191eb658369655be9b158074c3842d14a1321",
+   "QUESTIONS.md": "d6f9dddc4018f043ffc9be780b7fabcf335a8c52a833ff35cf41e1dd3ab1711f",
+   "T2_TOOL_SPEC.md": "8a1886230f6380dfa0c70a83bdf3a9eb83eebd6a42ed09b6c3dbd6c35f2352c7",
+   "t2_tool.py": "85f776cc80648567ac4144d1f5e73b6015b7e9655a97eb9094cf1a854e875d6c"
+  },
+  "kag_A": {
+   "INITIAL_KAG.md": "049584c80b51060961fcd0d8c875cc350abf6159dc06d209fc180d220fd8b405",
+   "INSTRUCTIONS.md": "a52a6335e33d54fe7990530fb963eaa6a3575e721e207f562477dccafd2a1969",
+   "QUESTIONS.md": "4f519f050eec7013f58991149e27c706d3101b2646c321badd6d9cad400fa0dd",
+   "T2_TOOL_SPEC.md": "8a1886230f6380dfa0c70a83bdf3a9eb83eebd6a42ed09b6c3dbd6c35f2352c7",
+   "kag_query.py": "4ccedd9e28e9bd2117e8b6a718059d6defe170a8d0264bfb3ec1164df7496e3d",
+   "t2_tool.py": "85f776cc80648567ac4144d1f5e73b6015b7e9655a97eb9094cf1a854e875d6c"
+  },
+  "kag_B": {
+   "INITIAL_KAG.md": "1a845f93b4d62ec185dc4652cf9f08ca29699fedc360e221190817c4d2855da1",
+   "INSTRUCTIONS.md": "a52a6335e33d54fe7990530fb963eaa6a3575e721e207f562477dccafd2a1969",
+   "QUESTIONS.md": "d6f9dddc4018f043ffc9be780b7fabcf335a8c52a833ff35cf41e1dd3ab1711f",
+   "T2_TOOL_SPEC.md": "8a1886230f6380dfa0c70a83bdf3a9eb83eebd6a42ed09b6c3dbd6c35f2352c7",
+   "kag_query.py": "4ccedd9e28e9bd2117e8b6a718059d6defe170a8d0264bfb3ec1164df7496e3d",
+   "t2_tool.py": "85f776cc80648567ac4144d1f5e73b6015b7e9655a97eb9094cf1a854e875d6c"
+  }
+ }
+}

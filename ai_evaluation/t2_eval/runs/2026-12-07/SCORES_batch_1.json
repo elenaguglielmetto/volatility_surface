@@ -1,0 +1,81 @@
+{
+ "D01": {
+  "A": {"items": [2, 2, 1], "serious_errors": [], "unsupported": [], "citation_errors": [],
+        "notes": "Condizioni corrette; teorema citato con etichetta thm:Butterfly a p. 14 e numero 4.2 ricavato (correttamente) da M2022. Il Lemma di necessita' e' a p. 16 (indicato p. 15, entro ±1)."},
+  "B": {"items": [2, 2, 1], "serious_errors": [], "unsupported": [], "citation_errors": [],
+        "notes": "Corretto e completo; riscrittura M2022 p. 3 verificata."},
+  "C": {"items": [2, 2, 1], "serious_errors": [], "unsupported": [], "citation_errors": [],
+        "notes": "Corretto; Lemma 4.2 indicato a p. 15 (in realta' p. 16, entro ±1); Remark 4.2 SVI-JW a p. 15 corretto."},
+  "D": {"items": [2, 2, 1], "serious_errors": [], "unsupported": [], "citation_errors": [],
+        "notes": "Corretto; Def. 4.1 p. 11, Lemma 4.2, Remark 4.3 e Corollario 4.1 a p. 16 verificati."},
+  "reference_doubts": ""
+ },
+ "D05": {
+  "A": {"items": [1, 2, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [],
+        "notes": "Schema esatto, origine Corbetta 5.1.2, p. 16 (sottosezione citata per nome, non per numero)."},
+  "B": {"items": [1, 2, 1, 1], "serious_errors": [], "unsupported": [],
+        "citation_errors": ["Chiama 'sezione 6' la sezione 'Interpolation and extrapolation', che nel PDF e' la sezione 5 (pagina corretta)."],
+        "notes": "Contenuto corretto e completo."},
+  "C": {"items": [1, 2, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [],
+        "notes": "Corretto; ammette di non aver visto la parte butterfly (che M2022 rinvia a [3])."},
+  "D": {"items": [1, 2, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [],
+        "notes": "Corretto; riferimento bibliografico [3] e Hendriks-Martini Prop. 3.5 (p. 3) verificati."},
+  "reference_doubts": ""
+ },
+ "D09": {
+  "A": {"items": [2, 2, 1, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [],
+        "notes": "Fedele al testo di §6.3 p. 26; schema alternativo e p. 28 verificati."},
+  "B": {"items": [2, 2, 1, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [],
+        "notes": "Corretto; l'uso per G fuori griglia e' a p. 29 (indicato p. 28, entro ±1)."},
+  "C": {"items": [2, 2, 1, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [],
+        "notes": "Corretto; sezione indicata come 'Numerical experiments' (sezione 6, sottosezione 6.3)."},
+  "D": {"items": [2, 2, 1, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [],
+        "notes": "Corretto; [6] e bibliografia p. 35 verificati."},
+  "reference_doubts": ""
+ },
+ "D13": {
+  "A": {"items": [2, 1, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [],
+        "notes": "Formule e motivazione fedeli (pp. 16-17); sottosezione citata per nome."},
+  "B": {"items": [2, 1, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [],
+        "notes": "Corretto."},
+  "C": {"items": [2, 1, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [],
+        "notes": "Corretto; aggiunge correttamente l'estrapolazione oltre l'ultima scadenza (§5.2.2, p. 17)."},
+  "D": {"items": [2, 1, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [],
+        "notes": "Corretto, cita §5.2.1."},
+  "reference_doubts": "Minima: il riferimento indica p. 16 per le formule ma l'ancora e' a p. 17; le formule sono a cavallo tra pp. 16-17, quindi entrambe accettabili."
+ },
+ "D17": {
+  "A": {"items": [2, 1, 2, 1], "serious_errors": [], "unsupported": [], "citation_errors": [],
+        "notes": "Lemma 4.1 e Prop. 4.2 citati con etichetta LaTeX e pagine corrette (6, 7)."},
+  "B": {"items": [2, 1, 2, 1], "serious_errors": [], "unsupported": [], "citation_errors": [],
+        "notes": "Corretto; rimandi a p. 11 e Lemma 3.1 (p. 6) verificati."},
+  "C": {"items": [2, 1, 2, 1], "serious_errors": [], "unsupported": [],
+        "citation_errors": ["Colloca la Prop. PropEqualSets (p. 7) nella 'sez. Assumptions', che e' la §2.2 a p. 3; la proposizione e' nella §4."],
+        "notes": "Condizione (strettamente decrescente e suriettiva) data nella deduzione e supportata dal commento di p. 7; Lemma 4.1 non citato esplicitamente, ma p. 7 contiene l'informazione."},
+  "D": {"items": [2, 1, 2, 1], "serious_errors": [], "unsupported": [], "citation_errors": [],
+        "notes": "Corretto; Lemma 3.1, eq. (7), eq. (10), Remark 2.2, Prop. 2.3, Remark 2.4 verificati."},
+  "reference_doubts": ""
+ },
+ "D21": {
+  "A": {"items": [2, 1, 2], "serious_errors": [], "unsupported": [], "citation_errors": [],
+        "notes": "Argomento completo con limiti corretti (solo calendario, a k fisso); Lemma 5.1 GJ pp. 21-22 verificato."},
+  "B": {"items": [2, 1, 2], "serious_errors": [], "unsupported": [], "citation_errors": [],
+        "notes": "Corretto; M2022 p. 3 §2.1 verificato."},
+  "C": {"items": [2, 1, 2], "serious_errors": [], "unsupported": [], "citation_errors": [],
+        "notes": "Corretto; nota giustamente che la griglia MM2023 non e' costante in k."},
+  "D": {"items": [2, 1, 2], "serious_errors": [], "unsupported": [], "citation_errors": [],
+        "notes": "Corretto; CRW2020 Def. 1 p. 7 e Tabella 1 (C4) p. 9 verificati; dichiara che il collegamento e' proprio."},
+  "reference_doubts": ""
+ },
+ "D25": {
+  "A": {"items": [2, 1, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [],
+        "notes": "Corretto; collegamento con g(k) di GJ2014 (Lemma 2.2, p. 4) dichiarato come interpretazione."},
+  "B": {"items": [2, 1, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [],
+        "notes": "Corretto; rimando a p. 10 (§6) verificato."},
+  "C": {"items": [2, 1, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [],
+        "notes": "Corretto; analogia con GJ2014 dichiarata come propria."},
+  "D": {"items": [2, 1, 1, 1], "serious_errors": [], "unsupported": [], "citation_errors": [],
+        "notes": "Corretto; eq. (2), Tehranchi [13] e p. 10 verificati."},
+  "reference_doubts": ""
+ }
+}

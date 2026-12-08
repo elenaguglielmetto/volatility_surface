@@ -1,0 +1,966 @@
+{
+ "n_questions": 25,
+ "best_by_mean": "direct",
+ "results": {
+  "direct": {
+   "mean_primary": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "mean_with_deductions": 1.0,
+   "serious_errors": 0,
+   "citation_errors": 0,
+   "unsupported": 1,
+   "tool_correct": 3,
+   "tool_total": 3,
+   "by_category": {
+    "XP": 1.0,
+    "TL": 1.0,
+    "CI": 1.0,
+    "AS": 1.0
+   },
+   "auto": {
+    "answered": 25,
+    "bad_pages": 0,
+    "quotes": 46,
+    "bad_quotes": 17
+   },
+   "diff_vs_best": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "rag": {
+   "mean_primary": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "mean_with_deductions": 1.0,
+   "serious_errors": 0,
+   "citation_errors": 4,
+   "unsupported": 3,
+   "tool_correct": 3,
+   "tool_total": 3,
+   "by_category": {
+    "XP": 1.0,
+    "TL": 1.0,
+    "CI": 1.0,
+    "AS": 1.0
+   },
+   "auto": {
+    "answered": 25,
+    "bad_pages": 0,
+    "quotes": 53,
+    "bad_quotes": 17
+   },
+   "diff_vs_best": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "cag": {
+   "mean_primary": 0.992,
+   "ci95": [
+    0.976,
+    1.0
+   ],
+   "mean_with_deductions": 0.992,
+   "serious_errors": 0,
+   "citation_errors": 0,
+   "unsupported": 1,
+   "tool_correct": 3,
+   "tool_total": 3,
+   "by_category": {
+    "XP": 0.9888888888888889,
+    "TL": 1.0,
+    "CI": 1.0,
+    "AS": 1.0
+   },
+   "auto": {
+    "answered": 25,
+    "bad_pages": 0,
+    "quotes": 60,
+    "bad_quotes": 16
+   },
+   "diff_vs_best": {
+    "mean": 0.007999999999999998,
+    "ci95": [
+     0.0,
+     0.023999999999999994
+    ]
+   }
+  },
+  "kag": {
+   "mean_primary": 0.958,
+   "ci95": [
+    0.9,
+    1.0
+   ],
+   "mean_with_deductions": 0.958,
+   "serious_errors": 0,
+   "citation_errors": 1,
+   "unsupported": 1,
+   "tool_correct": 3,
+   "tool_total": 3,
+   "by_category": {
+    "XP": 0.9555555555555555,
+    "TL": 1.0,
+    "CI": 1.0,
+    "AS": 0.875
+   },
+   "auto": {
+    "answered": 25,
+    "bad_pages": 0,
+    "quotes": 57,
+    "bad_quotes": 19
+   },
+   "diff_vs_best": {
+    "mean": 0.041999999999999996,
+    "ci95": [
+     0.0,
+     0.1
+    ]
+   }
+  }
+ },
+ "per_question": {
+  "direct": {
+   "D01": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D05": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D09": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D13": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D17": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D21": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "CI"
+   },
+   "D25": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D02": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 1,
+    "category": "XP"
+   },
+   "D06": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D10": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D14": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D18": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "TL"
+   },
+   "D22": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "AS"
+   },
+   "D03": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "TL"
+   },
+   "D07": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D11": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "TL"
+   },
+   "D15": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D19": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D23": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "CI"
+   },
+   "D04": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D08": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "AS"
+   },
+   "D12": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D16": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D20": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D24": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   }
+  },
+  "rag": {
+   "D01": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D05": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D09": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D13": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D17": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 1,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D21": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "CI"
+   },
+   "D25": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D02": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 1,
+    "category": "XP"
+   },
+   "D06": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D10": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D14": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 1,
+    "category": "XP"
+   },
+   "D18": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "TL"
+   },
+   "D22": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "AS"
+   },
+   "D03": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "TL"
+   },
+   "D07": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D11": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "TL"
+   },
+   "D15": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 1,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D19": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D23": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "CI"
+   },
+   "D04": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D08": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "AS"
+   },
+   "D12": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 1,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D16": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 1,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D20": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D24": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 1,
+    "category": "XP"
+   }
+  },
+  "cag": {
+   "D01": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D05": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D09": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D13": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D17": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D21": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "CI"
+   },
+   "D25": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D02": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 1,
+    "category": "XP"
+   },
+   "D06": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D10": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D14": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D18": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "TL"
+   },
+   "D22": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "AS"
+   },
+   "D03": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "TL"
+   },
+   "D07": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D11": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "TL"
+   },
+   "D15": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D19": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D23": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "CI"
+   },
+   "D04": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D08": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "AS"
+   },
+   "D12": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D16": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D20": {
+    "primary": 0.8,
+    "with_deductions": 0.8,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D24": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   }
+  },
+  "kag": {
+   "D01": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D05": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 1,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D09": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D13": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D17": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D21": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "CI"
+   },
+   "D25": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D02": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D06": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D10": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D14": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D18": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "TL"
+   },
+   "D22": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "AS"
+   },
+   "D03": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "TL"
+   },
+   "D07": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D11": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "TL"
+   },
+   "D15": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D19": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D23": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "CI"
+   },
+   "D04": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D08": {
+    "primary": 0.75,
+    "with_deductions": 0.75,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "AS"
+   },
+   "D12": {
+    "primary": 0.4,
+    "with_deductions": 0.4,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 1,
+    "category": "XP"
+   },
+   "D16": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D20": {
+    "primary": 0.8,
+    "with_deductions": 0.8,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   },
+   "D24": {
+    "primary": 1.0,
+    "with_deductions": 1.0,
+    "serious": 0,
+    "citation_errors": 0,
+    "unsupported": 0,
+    "category": "XP"
+   }
+  }
+ },
+ "usage": {
+  "direct": {
+   "tokens": 279679,
+   "tool_uses": 62,
+   "duration_s": 384
+  },
+  "rag": {
+   "tokens": 283891,
+   "tool_uses": 29,
+   "duration_s": 235
+  },
+  "cag": {
+   "tokens": 455549,
+   "tool_uses": 32,
+   "duration_s": 273
+  },
+  "kag": {
+   "tokens": 304064,
+   "tool_uses": 38,
+   "duration_s": 285
+  }
+ }
+}
